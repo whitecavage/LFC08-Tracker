@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legends FC 2008 College Tracker</title>
+  <style>
+    :root{color-scheme:light;--ink:#16212f;--muted:#657287;--line:#d9e0e8;--panel:#fff;--soft:#f4f7fa;--accent:#bd2836;--shadow:0 12px 36px rgba(22,33,47,.10)}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,#f8fafc 0%,#eef3f7 100%)}
+    header{padding:28px clamp(18px,4vw,48px) 18px;border-bottom:1px solid var(--line);background:#fff}.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}h1{margin:0;font-size:clamp(24px,3vw,38px);line-height:1.05;letter-spacing:0}.subtitle{margin:10px 0 0;color:var(--muted);max-width:780px;line-height:1.5}.verified{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;color:var(--muted);background:var(--soft);font-size:13px;white-space:nowrap}main{padding:22px clamp(18px,4vw,48px) 44px}.summary{display:grid;grid-template-columns:repeat(5,minmax(140px,1fr));gap:14px;margin-bottom:18px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:15px;box-shadow:0 4px 16px rgba(22,33,47,.05)}.metric span{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.metric strong{display:block;margin-top:8px;font-size:28px;line-height:1}.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) auto auto auto;gap:10px;align-items:center;margin-bottom:16px}.filter-group{display:inline-grid;grid-template-columns:auto auto;gap:8px;align-items:center}input,select,button{min-height:42px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}input,select{padding:0 12px}button{padding:0 13px;cursor:pointer}button.active{border-color:var(--accent);color:var(--accent);background:#fff5f6}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}.table-shell,.detail{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);overflow:hidden}.table-scroll{overflow-x:auto}table{width:100%;min-width:1240px;border-collapse:collapse}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;font-size:14px}th{color:var(--muted);background:#f9fbfd;font-size:12px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}tbody tr{cursor:pointer}tbody tr:hover,tbody tr.selected{background:#fff8f2}.player{display:flex;align-items:center;gap:9px;min-width:180px;max-width:220px}.avatar{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:50%;color:#fff;background:var(--accent);font-weight:800;font-size:13px}.player-name{display:flex;align-items:center;gap:7px}.player strong{display:block;font-size:15px}.player span,.small{color:var(--muted);font-size:12px}.status-dot{display:inline-block;width:10px;height:10px;flex:0 0 10px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(22,33,47,.14)}.status-dot.live{background:#25a56a}.status-dot.pending{background:#e5ad22}.next-game{min-width:145px;line-height:1.25}.next-game strong{display:block;font-size:13px}.next-game span{display:block;color:var(--muted);font-size:11px;margin-top:2px}.watch-cell{min-width:94px}.watch-cell a{display:block;color:var(--accent);font-size:12px;font-weight:800;text-decoration:none}.watch-cell span{display:block;color:var(--muted);font-size:11px;margin-top:3px}.tag{display:inline-flex;align-items:center;min-height:26px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}.card-stat{display:inline-grid;place-items:center;min-width:26px;height:20px;border-radius:3px;font-size:12px;font-weight:800;line-height:1;border:1px solid rgba(15,23,42,.16)}.yellow-card{background:#ffd84d;color:#2b2410}.red-card{background:#d12b3a;color:#fff}.refresh-note{color:var(--muted);font-size:12px;margin-left:8px;white-space:nowrap}.live{color:#0d5f58;background:#e5f6f3}.pending{color:#8a5a10;background:#fff4dc}.number{font-variant-numeric:tabular-nums}.detail{position:sticky;top:16px;padding:18px}.detail h2{margin:0 0 4px;font-size:22px;letter-spacing:0}.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}.detail-stat{padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}.detail-stat span{display:block;color:var(--muted);font-size:12px}.detail-stat strong{display:block;margin-top:4px;font-size:20px}.note{margin:0 0 16px;color:var(--muted);line-height:1.45;font-size:14px}.sources{border-top:1px solid var(--line);padding-top:14px}.sources a{display:block;color:var(--accent);text-decoration:none;margin:8px 0;word-break:break-word;font-size:13px}.empty{padding:22px;color:var(--muted);text-align:center}.team-stats{margin:0 0 18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 16px rgba(22,33,47,.05);padding:16px}.team-stats-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.team-stats h2{margin:0;font-size:18px;letter-spacing:0}.team-stats p{margin:4px 0 0;color:var(--muted);font-size:13px}.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.stats-card{border:1px solid var(--line);border-radius:8px;background:#fbfcfe;padding:11px;min-height:92px}.stats-card strong{display:block;font-size:14px;margin-bottom:4px}.stats-card span{display:block;color:var(--muted);font-size:12px;line-height:1.35}.stats-card a{display:inline-block;margin-top:8px;color:var(--accent);text-decoration:none;font-size:13px;font-weight:700}.stats-card .pending-source{color:#8a5a10}@media(max-width:980px){.summary{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr}.filter-group{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.detail{position:static}}@media(max-width:560px){.summary{grid-template-columns:1fr}header,main{padding-left:14px;padding-right:14px}.verified{width:100%;justify-content:center}}
+.detail-awards{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:10px 0}.detail-awards[hidden]{display:none}.award-label{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--college-primary,#19263b)}.award-badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;color:#a8750b;text-decoration:none}.award-badge svg{width:21px;height:21px;fill:currentColor}.award-badge span{display:none}.award-badge:hover{color:#70500a}.award-badge:focus-visible{outline:2px solid #967113;outline-offset:2px;border-radius:3px}
+.table-award{display:inline-flex;align-items:center;justify-content:center;min-height:28px;width:28px;padding:0;border:0;background:transparent;color:#a8750b}.table-award svg{width:18px;height:18px;fill:currentColor}.table-award:hover{color:#70500a}.table-award:focus-visible{outline:2px solid #967113;outline-offset:2px}
+</style>
+  <style>
+    .stats-card.selected{border-color:var(--accent);box-shadow:0 0 0 2px rgba(189,40,54,.12)}.stat-link{display:inline-grid;min-width:24px;min-height:24px;place-items:center;color:var(--accent);font-weight:800;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;border-radius:5px}.stat-link:hover,.stat-link:focus-visible{background:#fff1f2;outline:2px solid rgba(189,40,54,.22);outline-offset:1px}
+    .stats-map-shell{display:grid;grid-template-columns:minmax(320px,1fr) 280px;gap:14px;align-items:stretch;margin-bottom:14px}
+    .stats-map{position:relative;min-height:430px;border:1px solid var(--line);border-radius:8px;background:#eef5fb;overflow:hidden}.stats-map iframe{display:block;width:100%;height:480px;border:0}
+    .stats-map svg{display:block;width:100%;height:100%;min-height:360px}
+    .map-land{fill:#fff;stroke:#c7d3df;stroke-width:2}.map-water{fill:#dcecf8}.map-label{fill:#657287;font-size:11px;font-weight:700;letter-spacing:.06em}
+    .school-pin{cursor:pointer}.school-pin .pin-bg{fill:#fff;stroke:#fff;stroke-width:1;filter:drop-shadow(0 3px 4px rgba(22,33,47,.24))}.school-pin.selected .pin-bg{stroke:#16212f;stroke-width:1}.school-logo{pointer-events:none}.pin-fallback{display:none;fill:#fff;font-size:9px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}.school-pin .fallback-bg{display:none;fill:var(--accent)}.school-pin.selected .fallback-bg{fill:#16212f}.map-attribution{position:absolute;right:10px;bottom:8px;margin:0;padding:4px 7px;border-radius:6px;background:rgba(255,255,255,.86);font-size:11px;color:var(--muted)}.map-attribution a{color:var(--accent);text-decoration:none;font-weight:700}
+    .school-name{fill:#16212f;font-size:10px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+    .map-detail{border:1px solid var(--line);border-radius:8px;background:#fbfcfe;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+    .map-detail h3{margin:0;font-size:17px}.map-detail p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.4}.map-detail a{color:var(--accent);text-decoration:none;font-size:13px;font-weight:800}
+    .map-detail .school-list{display:flex;flex-wrap:wrap;gap:6px}.map-detail button{min-height:30px;padding:0 9px;font-size:12px}.map-detail button.active{border-color:var(--accent);color:var(--accent);background:#fff5f6}
+    .college-link{color:var(--ink);text-decoration:none;font-weight:700}.college-link:hover{color:var(--accent);text-decoration:underline}
+    .avatar.has-photo{overflow:hidden;background:#eef3f7;border:1px solid var(--line)}.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .modal-backdrop{position:fixed;inset:0;z-index:30;background:rgba(15,23,42,.42);display:grid;place-items:center;padding:24px}.modal-backdrop[hidden]{display:none}.modal{width:min(920px,100%);max-height:min(760px,88vh);overflow:hidden;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 24px 70px rgba(15,23,42,.28)}.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px;border-bottom:1px solid var(--line)}.modal-head h2{margin:0;font-size:22px;letter-spacing:0}.modal-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.matchups-list{padding:14px;overflow:auto;display:grid;gap:10px}.matchup-card{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:8px;background:#fbfcfe;padding:12px}.matchup-date{font-weight:800}.matchup-date span,.matchup-meta,.matchup-players{display:block;color:var(--muted);font-size:12px;line-height:1.4}.matchup-title{font-weight:800}.matchup-actions{display:grid;gap:7px;justify-items:end}.matchup-card a{color:var(--accent);text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}.stream-link{display:inline-flex;align-items:center;gap:6px;padding:7px 9px;border-radius:7px;background:#fff1f2;border:1px solid #f3c9ce}.stream-link::before{content:"▶";font-size:10px}.stream-tbd{color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap}.detail{--team-primary:var(--accent);--team-secondary:#f3c9ce;--team-soft:#fff7f8;--team-on-primary:#fff;position:sticky;border-color:var(--team-primary);background:#fff;isolation:isolate}.detail::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:96px;background:linear-gradient(135deg,var(--team-primary),color-mix(in srgb,var(--team-primary) 78%,#000));border-bottom:4px solid var(--team-secondary)}.detail-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px;color:var(--team-on-primary)}.detail-heading .small{color:color-mix(in srgb,var(--team-on-primary) 82%,transparent)}.detail-photo{width:58px;height:58px;flex:0 0 58px;border:3px solid var(--team-secondary);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--team-primary);color:var(--team-on-primary);font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.18)}.detail-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}.detail-heading h2{margin:0;color:var(--team-on-primary)}.detail-stat{border-color:color-mix(in srgb,var(--team-primary) 28%,#dce5ef);background:var(--team-soft)}.detail-stat strong{color:var(--team-primary)}.player-update{margin:0 0 16px;padding:12px;border:1px solid color-mix(in srgb,var(--team-primary) 30%,#dce5ef);border-left:4px solid var(--team-primary);border-radius:8px;background:var(--team-soft)}.player-update>strong{display:block;color:var(--team-primary);font-size:13px;text-transform:uppercase;letter-spacing:.05em}.player-update p{margin:7px 0 0;color:var(--ink);font-size:13px;line-height:1.45}.player-news{display:grid;gap:5px;margin-top:9px}.player-news a,.detail .sources a{color:var(--team-primary);font-size:12px;font-weight:800;text-decoration:none}.player-news a::before{content:"↗ ";}.player-news-empty{color:var(--muted);font-size:12px}
+    .detail-comparison{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-6px 0 16px;padding:12px;border:1px solid color-mix(in srgb,var(--team-primary) 30%,#dce5ef);border-radius:8px;background:var(--team-soft)}.comparison-value span{display:block;color:var(--muted);font-size:11px}.comparison-value strong{display:block;margin-top:3px;color:var(--team-primary);font-size:20px}.comparison-delta{grid-column:1/-1;margin:0;padding-top:9px;border-top:1px solid color-mix(in srgb,var(--team-primary) 20%,#dce5ef);color:var(--ink);font-size:12px;font-weight:700}
+    th.sortable{cursor:pointer}th.sortable:hover{color:var(--accent)}
+    .detail::before{display:none}.detail-heading{margin:-18px -18px 0;padding:18px;border-bottom:4px solid var(--team-secondary);background:linear-gradient(135deg,var(--team-primary),color-mix(in srgb,var(--team-primary) 78%,#000))}.detail-heading>div:last-child{min-width:0}.detail-heading .small{margin:4px 0 0;line-height:1.4}.detail-awards{margin:14px 0 0;gap:8px;min-height:28px}.detail-awards+.detail-grid{margin-top:14px}.detail-grid{gap:10px;margin:16px 0}.detail-stat{min-width:0}.detail-comparison{margin:-6px 0 16px}.detail .sources a:last-child{margin-bottom:0}
+    @media(max-width:980px){.stats-map-shell{grid-template-columns:1fr}.stats-map{min-height:360px}.matchup-card{grid-template-columns:1fr}.matchup-card a{white-space:normal}}@media(max-width:560px){.stats-map{min-height:300px}.modal-backdrop{padding:12px}.modal-head{align-items:stretch;flex-direction:column}}
+  </style>
+</head>
+<body>
+<header><div class="topline"><div><h1>Legends FC 2008 College Tracker</h1><p class="subtitle">Consolidated dashboard for current 2026 women's college soccer roster status, play time, and production for former Legends FC 2008 players.</p></div><div class="verified">Verified from official athletics sites: Dec 3, 2026</div></div></header>
+<main>
+<section class="summary" aria-label="Dashboard summary"><div class="metric"><span>Tracked players</span><strong id="metricPlayers">0</strong></div><div class="metric"><span>Posted minutes</span><strong id="metricMinutes">0</strong></div><div class="metric"><span>Average minutes</span><strong id="metricAverageMinutes">0</strong></div><div class="metric"><span>Total points</span><strong id="metricPoints">0</strong></div><div class="metric"><span>Average min / game</span><strong id="metricAveragePerGame">0</strong></div><div class="metric"><span>Tracked freshman min / game</span><strong id="metricFreshmanAveragePerGame">0</strong></div></section>
+<section class="toolbar" aria-label="Dashboard filters"><input id="search" type="search" placeholder="Search player, college, position, or status"><div class="filter-group" aria-label="Filter by"><select id="filterColumn" aria-label="Filter column"><option value="all">Filter by: All columns</option></select><select id="filterValue" aria-label="Filter value"><option value="all">All active</option></select></div><button id="matchupsButton" type="button">Key matchups</button><button id="refreshAllStats" type="button">Refresh all stats</button></section>
+<section class="layout"><div class="table-shell"><div class="table-scroll"><table><thead><tr><th>Player</th><th>College</th><th>Next game</th><th>Watch</th><th>Conference</th><th>Pos</th><th>GP</th><th>GS</th><th>Min</th><th>Min / GP</th><th>G</th><th>A</th><th>Pts</th><th>Shots</th><th>SOG</th><th>YC</th><th>RC</th></tr></thead><tbody id="playerRows"></tbody></table></div><div id="empty" class="empty" hidden>No matching players.</div></div><aside class="detail" aria-live="polite"><div class="detail-heading"><div id="detailPhoto" class="detail-photo" aria-hidden="true">--</div><div><h2 id="detailName">Select a player</h2><p id="detailMeta" class="small">Stats and source notes will appear here.</p></div></div><div class="detail-grid"><div class="detail-stat"><span>Minutes</span><strong id="detailMinutes">-</strong></div><div class="detail-stat"><span>Points</span><strong id="detailPoints">-</strong></div><div class="detail-stat"><span>Shots on Goal</span><strong id="detailSog">-</strong></div><div class="detail-stat"><span>Starts</span><strong id="detailStarts">-</strong></div><div class="detail-stat"><span>Yellow Cards</span><strong id="detailYellowCards">-</strong></div><div class="detail-stat"><span>Red Cards</span><strong id="detailRedCards">-</strong></div></div><section class="player-update" aria-labelledby="playerUpdateTitle"><strong id="playerUpdateTitle">Player Update</strong><p id="detailUpdate"></p><div id="detailNews" class="player-news"></div></section><p id="detailNote" class="note">Choose a row to inspect source coverage and roster notes.</p><div class="sources"><strong>Official Sources</strong><div id="detailSources"></div></div></aside></section>
+</main>
+<div class="modal-backdrop" id="matchupsModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="matchupsTitle"><div class="modal-head"><div><h2 id="matchupsTitle">Key Matchups</h2><p>Tracked schools playing each other during the 2026 women's soccer season.</p></div><button id="matchupsClose" type="button">Close</button></div><div id="matchupsRows" class="matchups-list"></div></section></div>
+<script>
+const rosterSource = [
+  { name: "Abigail Coppolo", gradYear: "2026", jersey: "12", position: "Midfield" },
+  { name: "Makenna August", gradYear: "2026", jersey: "", position: "" },
+  { name: "Mia Corona", gradYear: "2027", jersey: "5", position: "Forward" },
+  { name: "Gen Dauphin", gradYear: "2026", jersey: "", position: "Midfield" },
+  { name: "Kyla Dawn", gradYear: "2026", jersey: "00", position: "Forward" },
+  { name: "Haylee Dean", gradYear: "2026", jersey: "11", position: "Defense, Forward" },
+  { name: "Taylor Esparza", gradYear: "2026", jersey: "23", position: "Midfield, Forward" },
+  { name: "Juliette Gomez", gradYear: "2026", jersey: "10", position: "Midfield" },
+  { name: "Alannah Gonzales", gradYear: "2026", jersey: "27", position: "Forward" },
+  { name: "Litsy Alcocer", gradYear: "2026", jersey: "", position: "" },
+  { name: "Eleanor Haras", gradYear: "2026", jersey: "16", position: "Forward" },
+  { name: "Juliet Haras", gradYear: "2026", jersey: "4", position: "Defense, Midfield" },
+  { name: "Loralei Heldreth", gradYear: "2026", jersey: "7", position: "Defense, Midfield" },
+  { name: "Jaelynn Hillenbrand", gradYear: "2026", jersey: "13", position: "Defense" },
+  { name: "Abbie Kelly", gradYear: "2026", jersey: "20", position: "Defense" },
+  { name: "Jasmine Aguilar", gradYear: "2026", jersey: "", position: "" },
+  { name: "Makayla Benavidez", gradYear: "2026", jersey: "", position: "" },
+  { name: "Celeste Martinez", gradYear: "2026", jersey: "9", position: "Forward, Midfield" },
+  { name: "Paige Mouw", gradYear: "2026", jersey: "15", position: "Defense, Midfield" },
+  { name: "Payton Henry", gradYear: "2026", jersey: "", position: "Midfield" },
+  { name: "Presley Henry", gradYear: "2026", jersey: "", position: "Forward" },
+  { name: "Riley Navarro", gradYear: "2026", jersey: "2", position: "Defense" },
+  { name: "Regan Ramirez", gradYear: "2026", jersey: "33", position: "Defense" },
+  { name: "Sami Ruiz", gradYear: "2026", jersey: "18", position: "Midfield" },
+  { name: "Alondra Talamantes", gradYear: "2026", jersey: "6", position: "Forward" },
+  { name: "Kinsley Whitecavage", gradYear: "2026", jersey: "22", position: "Defense, Forward, Midfield" }
+];
+
+const verifiedStats = {
+  "Kinsley Whitecavage": {
+    college: "Lipscomb University",
+    collegeJersey: "4",
+    position: "F",
+    classYear: "Freshman",
+    hometown: "Corona, CA",
+    status: "Stats posted",
+    statusType: "live",
+    gp: 20,
+    gs: 18,
+    min: 1492,
+    goals: 0,
+    assists: 1,
+    points: 1,
+    shots: 15,
+    yellowCards: 1,
+    redCards: 0,
+    sog: 5,
+    nextStep: "Refresh Lipscomb stats",
+    note: "Lipscomb's official 2026 cumulative stats list Whitecavage with 20 appearances, 18 starts, 1,492 minutes, one assist, one point, 15 shots, five shots on goal, one yellow card, and no red cards.",
+    sources: [
+      { label: "Lipscomb 2026 cumulative statistics", url: "https://lipscombsports.com/sports/womens-soccer/stats/2026" },
+      { label: "Lipscomb Chattanooga box score", url: "https://lipscombsports.com/sports/womens-soccer/stats/2026/university-of-tennessee-at-chattanooga/boxscore/13555" },
+      { label: "Lipscomb 2026 roster", url: "https://lipscombsports.com/sports/womens-soccer/roster" },
+      { label: "Legends FC roster source", url: "https://legendsfc08-roster.taplink.ws/" }
+    ]
+  },
+  "Haylee Dean": {
+    college: "Lipscomb University",
+    collegeJersey: "3",
+    position: "F",
+    classYear: "Freshman",
+    hometown: "Eastvale, CA",
+    status: "Stats posted",
+    statusType: "live",
+    gp: 21,
+    gs: 8,
+    min: 870,
+    goals: 5,
+    assists: 1,
+    points: 11,
+    shots: 34,
+    yellowCards: 0,
+    redCards: 0,
+    sog: 18,
+    nextStep: "Refresh Lipscomb stats",
+    note: "Lipscomb's official 2026 cumulative stats list Dean with 21 appearances, eight starts, 870 minutes, five goals, one assist, 11 points, 34 shots, and 18 shots on goal.",
+    sources: [
+      { label: "Lipscomb 2026 cumulative statistics", url: "https://lipscombsports.com/sports/womens-soccer/stats/2026" },
+      { label: "Lipscomb Chattanooga box score", url: "https://lipscombsports.com/sports/womens-soccer/stats/2026/university-of-tennessee-at-chattanooga/boxscore/13555" },
+      { label: "Lipscomb Arkansas State recap", url: "https://lipscombsports.com/news/2026/8/13/womens-soccer-bisons-secure-season-home-opener-1-0-against-arkansas-state" },
+      { label: "Haylee Dean roster page", url: "https://lipscombsports.com/sports/womens-soccer/roster/haylee-dean/6980" },
+      { label: "Legends FC roster source", url: "https://legendsfc08-roster.taplink.ws/" }
+    ]
+  },
+  "Paige Mouw": {
+    college: "University of Texas",
+    collegeJersey: "29",
+    position: "D",
+    classYear: "Freshman",
+    hometown: "Ontario, CA",
+    status: "Stats pending",
+    statusType: "pending",
+    gp: null,
+    gs: null,
+    min: null,
+    goals: null,
+    assists: null,
+    points: null,
+    shots: null,
+    sog: null,
+    yellowCards: null,
+    redCards: null,
+    nextStep: "Monitor Texas stats page",
+    note: "Texas lists Mouw on the 2026 roster as a freshman defender from Ontario Christian and Legends FC, but her official player page currently states that no statistics are available.",
+    sources: [
+      { label: "Paige Mouw roster page", url: "https://texaslonghorns.com/sports/womens-soccer/roster/paige-mouw/17113" },
+      { label: "Texas 2026 roster", url: "https://texaslonghorns.com/sports/womens-soccer/roster" },
+      { label: "Legends FC roster source", url: "https://legendsfc08-roster.taplink.ws/" }
+    ]
+  }
+};
+
+const currentStats = {
+  "Abigail Coppolo": { status: "Stats posted", statusType: "live", gp: 18, gs: 16, min: 1106, goals: 2, assists: 0, points: 4, shots: 9, sog: 6, yellowCards: 1, redCards: 0, nextStep: "Refresh UC Riverside stats", note: "UC Riverside's official 2026 cumulative stats list Coppolo, Abigail with 18 appearances, 16 starts, 1,106 minutes, 2 goals, 0 assists, 4 points, 9 shots, 6 shots on goal, 1 yellow card, and 0 red cards.", statsChecked: true },
+  "Paige Mouw": { college: "University of Texas", collegeJersey: "29", position: "D", classYear: "Freshman", hometown: "Ontario, CA", status: "Stats posted", statusType: "live", gp: 3, gs: 0, min: 45, goals: 0, assists: 0, points: 0, shots: 0, sog: 0, yellowCards: 0, redCards: 0, nextStep: "Refresh Texas stats", note: "Texas's 2026 stats table lists Mouw with three appearances and 45 minutes.", statsChecked: true },
+  "Payton Henry": { collegeJersey: "7", position: "M", status: "Stats posted", statusType: "live", gp: 19, gs: 15, min: 1254, goals: 0, assists: 1, points: 1, shots: 11, sog: 6, yellowCards: 0, redCards: 0, nextStep: "Refresh UC Davis stats", note: "UC Davis's official 2026 cumulative stats list Henry, Payton with 19 appearances, 15 starts, 1,254 minutes, 1 assist, 1 point, 11 shots, and 6 shots on goal.", statsChecked: true },
+  "Presley Henry": { collegeJersey: "17", position: "F", status: "Stats posted", statusType: "live", gp: 19, gs: 0, min: 455, goals: 0, assists: 0, points: 0, shots: 4, sog: 3, yellowCards: 0, redCards: 0, nextStep: "Refresh UC Davis stats", note: "UC Davis's official 2026 cumulative stats list Henry, Presley with 19 appearances, 0 starts, 455 minutes, 4 shots, and 3 shots on goal.", statsChecked: true },
+  "Jaelynn Hillenbrand": { status: "Stats posted", statusType: "live", gp: 18, gs: 12, min: 1087, goals: 1, assists: 1, points: 3, shots: 4, sog: 2, yellowCards: 0, redCards: 0, nextStep: "Refresh CBU stats", note: "California Baptist's official 2026 cumulative stats list Hillenbrand, Jaelynn with 18 appearances, 12 starts, 1,087 minutes, 1 goal, 1 assist, 3 points, 4 shots, 2 shots on goal, and no cards.", statsChecked: true },
+  "Makayla Benavidez": { collegeJersey: "33", status: "Stats posted", statusType: "live", gp: 18, gs: 0, min: 588, goals: 0, assists: 0, points: 0, shots: 7, sog: 2, yellowCards: 0, redCards: 0, nextStep: "Refresh CBU stats", note: "California Baptist's official 2026 cumulative stats list Benavidez, Mikayla with 18 appearances, 0 starts, 588 minutes, 7 shots, 2 shots on goal, and no cards.", statsChecked: true },
+  "Celeste Martinez": { collegeJersey: "28", status: "Stats posted", statusType: "live", gp: 3, gs: 0, min: 21, goals: 0, assists: 0, points: 0, shots: 0, sog: 0, yellowCards: 0, redCards: 0, nextStep: "Refresh Oregon stats", note: "Oregon's 2026 stats table lists Martinez with three appearances and 21 minutes.", statsChecked: true },
+  "Juliette Gomez": { collegeJersey: "11", status: "Stats posted", statusType: "live", gp: 10, gs: 9, min: 721, goals: 0, assists: 0, points: 0, shots: 6, sog: 4, yellowCards: 0, redCards: 0, nextStep: "Refresh Texas Southern stats", note: "Texas Southern's official 2026 cumulative stats list Gomez, Juliette with 10 appearances, 9 starts, 721 minutes, 0 goals, 0 assists, 0 points, 6 shots, 4 shots on goal, 0 yellow cards, and 0 red cards.", statsChecked: true },
+  "Litsy Alcocer": { collegeJersey: "30", status: "Stats posted", statusType: "live", gp: 22, gs: 10, min: 995, goals: 0, assists: 7, points: 7, shots: 23, sog: 6, yellowCards: 1, redCards: 0, nextStep: "Refresh Santa Clara stats", note: "Santa Clara's official 2026 cumulative stats list Alcocer with 22 appearances, 10 starts, 995 minutes, 7 assists, 7 points, 23 shots, 6 shots on goal, 1 yellow card, and no red cards.", statsChecked: true },
+  "Alondra Talamantes": { collegeJersey: "2", status: "Stats posted", statusType: "live", gp: 20, gs: 2, min: 643, goals: 2, assists: 1, points: 5, shots: 19, sog: 7, yellowCards: 0, redCards: 0, nextStep: "Refresh UCSB stats", note: "UC Santa Barbara's official 2026 cumulative stats list Talamantes, Alondra with 20 appearances, 2 starts, 643 minutes, 2 goals, 1 assist, 5 points, 19 shots, 7 shots on goal, and no cards.", statsChecked: true },
+  "Makenna August": { collegeJersey: "1", position: "GK", status: "Stats posted", statusType: "live", gp: 12, gs: 11, min: 997, goals: 0, assists: 0, points: 0, shots: 0, sog: 0, yellowCards: 0, redCards: 1, nextStep: "Refresh Texas A&M stats", note: "The official 2026 WMT cumulative feed lists Makenna August with 12 appearances, 11 starts, 997 rounded minutes, 0 goals, 0 assists, 0 points, 0 shots, 0 shots on goal, 0 yellow cards, and 1 red card. Goalkeeping totals: 39 saves and 20 goals allowed.", statsChecked: true },
+  "Juliet Haras": { collegeJersey: "4", position: "D", status: "Stats posted", statusType: "live", gp: 14, gs: 9, min: 895, goals: 0, assists: 1, points: 1, shots: 4, sog: 0, yellowCards: 1, redCards: 0, nextStep: "Refresh Texas A&M stats", note: "The official 2026 WMT cumulative feed lists Juliet Haras with 14 appearances, 9 starts, 895 rounded minutes, 0 goals, 1 assist, 1 point, 4 shots, 0 shots on goal, 1 yellow card, and 0 red cards.", statsChecked: true },
+  "Sami Ruiz": { collegeJersey: "19", position: "M", status: "Stats posted", statusType: "live", gp: 12, gs: 3, min: 312, goals: 0, assists: 0, points: 0, shots: 3, sog: 2, yellowCards: 1, redCards: 0, nextStep: "Refresh Texas A&M stats", note: "The official 2026 WMT cumulative feed lists Samantha Ruiz with 12 appearances, 3 starts, 312 rounded minutes, 0 goals, 0 assists, 0 points, 3 shots, 2 shots on goal, 1 yellow card, and 0 red cards. Samantha Ruiz matches the roster display name Sami Ruiz.", statsChecked: true },
+  "Gen Dauphin": { status: "Stats posted", statusType: "live", gp: 1, gs: 0, min: 29, goals: 0, assists: 0, points: 0, shots: 0, sog: 0, yellowCards: 0, redCards: 0, nextStep: "Refresh CBU stats", note: "California Baptist's official 2026 cumulative stats list Dauphin, Genevieve with 1 appearances, 0 starts, 29 minutes, 0 goals, 0 assists, 0 points, 0 shots, 0 shots on goal, 0 yellow cards, and 0 red cards.", statsChecked: true , collegeJersey: "1" , position: "GK" },
+  "Mia Corona": { collegeJersey: "10", position: "M", status: "Stats posted", statusType: "live", gp: 4, gs: 0, min: 264, goals: 1, assists: 0, points: 2, shots: 9, sog: 1, yellowCards: 0, redCards: 0, nextStep: "Refresh UCLA stats", note: "UCLA's official 2026 WMT cumulative feed lists Mia Corona with 4 appearances, 0 starts, 264 rounded minutes, 1 goal, 2 points, 9 shots, 1 shot on goal, and no cards.", statsChecked: true },
+  "Taylor Esparza": { collegeJersey: "32", position: "F/M", status: "Stats posted", statusType: "live", gp: 11, gs: 1, min: 223, goals: 0, assists: 0, points: 0, shots: 3, sog: 0, yellowCards: 1, redCards: 0, nextStep: "Refresh UC Irvine stats", note: "UC Irvine's official 2026 cumulative stats list Esparza, Taylor with 11 appearances, 1 start, 223 minutes, 0 goals, 0 assists, 0 points, 3 shots, 0 shots on goal, 1 yellow card, and 0 red cards.", statsChecked: true },
+  "Alannah Gonzales": { collegeJersey: "7", position: "F", status: "Stats posted", statusType: "live", gp: 15, gs: 0, min: 302, goals: 0, assists: 1, points: 1, shots: 10, sog: 2, yellowCards: 0, redCards: 0, nextStep: "Refresh SDSU player stats", note: "San Diego State's official WMT cumulative feed lists Gonzales with 15 appearances, zero starts, 302 rounded minutes, one assist, one point, 10 shots, and 2 shots on goal for the 2026 season.", statsChecked: true },
+  "Loralei Heldreth": { status: "No stat row found", statusType: "pending", gp: 0, gs: 0, min: 0, goals: 0, assists: 0, points: 0, shots: 0, sog: 0, yellowCards: 0, redCards: 0, nextStep: "Re-check UC Davis stats row", note: "The UC Davis/Big West stats source was checked, but Heldreth was not found in the published stats table text.", statsChecked: true },
+  "Jasmine Aguilar": { collegeJersey: "21", position: "D", status: "Stats posted", statusType: "live", gp: 18, gs: 2, min: 605, goals: 0, assists: 3, points: 3, shots: 5, sog: 1, yellowCards: 0, redCards: 0, nextStep: "Refresh Cal State LA stats", note: "Cal State LA's official 2026 stats table lists Aguilar with 18 appearances, two starts, 605 minutes, 3 assists, 3 points, 5 shots, one shot on goal, and zero cards.", statsChecked: true },
+  "Riley Navarro": { collegeJersey: "14", position: "D", status: "No stat row found", statusType: "pending", gp: 0, gs: 0, min: 0, goals: 0, assists: 0, points: 0, shots: 0, sog: 0, yellowCards: 0, redCards: 0, nextStep: "Re-check Saint Mary's stats row", note: "Saint Mary's official 2026 roster confirms Riley Navarro as #14 Defender. The stats page includes roster metadata, but no published stat-table row was found.", statsChecked: true },
+  "Regan Ramirez": { collegeJersey: "10", position: "D", status: "Stats posted", statusType: "live", gp: 11, gs: 0, min: 210, goals: 1, assists: 0, points: 2, shots: 2, sog: 2, yellowCards: 0, redCards: 0, nextStep: "Refresh UCSD player stats", note: "UC San Diego's official embedded player-stats feed lists Regan Ramirez with 11 appearances, zero starts, 210 minutes, one goal, two points, two shots, and two shots on goal.", statsChecked: true },
+  "Kyla Dawn": { collegeJersey: "4", position: "F", status: "Stats posted", statusType: "live", gp: 19, gs: 19, min: 1433, goals: 11, assists: 2, points: 24, shots: 33, sog: 24, yellowCards: 3, redCards: 0, nextStep: "Refresh Kentucky WMT stats", note: "The official 2026 WMT cumulative feed lists Kyla Dawn with 19 appearances, 19 starts, 1,433 rounded minutes, 11 goals, 2 assists, 24 points, 33 shots, 24 shots on goal, 3 yellow cards, and 0 red cards.", statsChecked: true },
+  "Eleanor Haras": { collegeJersey: "15", position: "F", status: "Stats posted", statusType: "live", gp: 20, gs: 7, min: 868, goals: 0, assists: 0, points: 0, shots: 7, sog: 5, yellowCards: 1, redCards: 0, nextStep: "Refresh CSUB stats", note: "Cal State Bakersfield's official embedded player-stat feed lists Haras, Eleanor with 20 appearances, 7 starts, 868 minutes, 7 shots, 5 shots on goal, 1 yellow card, and no red cards.", statsChecked: true },
+  "Abbie Kelly": { collegeJersey: "22", position: "D", status: "User corrected", statusType: "pending", gp: 0, gs: 0, min: 0, goals: 0, assists: 0, points: 0, shots: 0, sog: 0, yellowCards: 0, redCards: 0, nextStep: "Retain user correction", note: "User correction: Kelly was injured and did not appear in a game. The official feed lists one appearance and one rounded minute; the dashboard overrides those figures.", statsChecked: true }
+};
+
+const collegeAssignments = {
+  "Makenna August": "Texas A&M",
+  "Juliet Haras": "Texas A&M",
+  "Samantha Ruiz": "Texas A&M",
+  "Sami Ruiz": "Texas A&M",
+  "Gen Dauphin": "California Baptist University",
+  "Jaelynn Hillenbrand": "California Baptist University",
+  "Makayla Benavidez": "California Baptist University",
+  "Celeste Martinez": "University of Oregon",
+  "Juliette Gomez": "Texas Southern University",
+  "Juliette Gomes": "Texas Southern University",
+  "Alannah Gonzales": "San Diego State University",
+  "Litsy Alcocer": "Santa Clara University",
+  "Alondra Talamantes": "UC Santa Barbara",
+  "Abigail Coppolo": "UC Riverside",
+  "Taylor Esparza": "UC Irvine",
+  "Mia Corona": "UCLA",
+  "Loralei Heldreth": "UC Davis",
+  "Payton Henry": "UC Davis",
+  "Presley Henry": "UC Davis",
+  "Jasmine Aguilar": "Cal State Los Angeles",
+  "Riley Navarro": "Saint Mary's College of California",
+  "Regan Ramirez": "UC San Diego"
+  ,
+  "Kyla Dawn": "University of Kentucky",
+  "Eleanor Haras": "Cal State Bakersfield",
+  "Abbie Kelly": "Arizona State University"
+};
+
+const officialProfiles = {
+  "Kyla Dawn": {
+    "college": "University of Kentucky",
+    "collegeJersey": "-",
+    "position": "F",
+    "classYear": "Freshman",
+    "hometown": "",
+    "status": "Stats page live - verify row",
+    "nextStep": "Check Kentucky 2026 stats",
+    "note": "The latest roster correction maps Dawn to Kentucky and position Forward. Kentucky's official 2026 cumulative statistics page is live; player-row verification is still pending.",
+    "sources": [
+      {
+        "label": "Kentucky 2026 cumulative statistics",
+        "url": "https://ukathletics.com/sports/wsoc/cumestats/season/2026/"
+      },
+      {
+        "label": "Kentucky 2026 stats PDF",
+        "url": "https://storage.googleapis.com/ukathletics-com/2026/08/4a140b91-wsoc_stats_081726.pdf"
+      },
+      {
+        "label": "Kentucky WMT stats feed",
+        "url": "https://api.wmt.games/api/statistics/teams/624754/players"
+      },
+      {
+        "label": "Kyla Dawn player page",
+        "url": "https://ukathletics.com/sports/wsoc/roster/player/kyla-dawn/"
+      },
+      {
+        "label": "Kentucky 2026 roster",
+        "url": "https://ukathletics.com/sports/wsoc/roster/"
+      }
+    ]
+  },
+  "Eleanor Haras": {
+    "college": "Cal State Bakersfield",
+    "collegeJersey": "16",
+    "position": "F",
+    "classYear": "Freshman",
+    "hometown": "",
+    "status": "Schedule links live",
+    "nextStep": "Monitor CSUB stats",
+    "note": "The latest roster correction maps Haras to Cal State Bakersfield. CSUB's 2026 schedule is live with live-stat links; a consolidated 2026 player-stat page still needs to be rechecked after more matches post.",
+    "sources": [
+      {
+        "label": "Cal State Bakersfield stats page",
+        "url": "https://gorunners.com/sports/womens-soccer/stats"
+      },
+      {
+        "label": "Eleanor Haras roster page",
+        "url": "https://gorunners.com/sports/womens-soccer/roster/eleanor-haras/9160"
+      },
+      {
+        "label": "Cal State Bakersfield 2026 roster",
+        "url": "https://gorunners.com/sports/womens-soccer/roster"
+      }
+    ]
+  },
+  "Abbie Kelly": {
+    "college": "Arizona State University",
+    "collegeJersey": "20",
+    "position": "D",
+    "classYear": "Freshman",
+    "hometown": "",
+    "status": "Stats hub live",
+    "nextStep": "Monitor ASU stats",
+    "note": "The latest roster correction maps Kelly to Arizona State. ASU's 2026 media center lists season stats resources; player-row verification is still pending.",
+    "sources": [
+      {
+        "label": "Arizona State 2026 stats page",
+        "url": "https://thesundevils.com/sports/soccer/stats"
+      },
+      {
+        "label": "Arizona State 2026 roster",
+        "url": "https://d1pddxyihratxm.cloudfront.net/sports/soccer/roster"
+      }
+    ]
+  },
+  "Makenna August": {
+    "college": "Texas A&M",
+    "collegeJersey": "1",
+    "position": "GK",
+    "classYear": "Freshman",
+    "hometown": "Temecula, Calif.",
+    "status": "Stats page live - no row yet",
+    "nextStep": "Refresh Texas A&M stats",
+    "note": "Texas A&M's 2026 stats page is live, but the verified text/player-page extract still shows no 2026 statistics available for August. Exhibition saves were not counted as season stats.",
+    "sources": [
+      {
+        "label": "Texas A&M live stats page",
+        "url": "https://12thman.com/sports/soccer/stats"
+      },
+      {
+        "label": "Texas A&M WMT stats feed",
+        "url": "https://api.wmt.games/api/statistics/teams/624932/players"
+      },
+      {
+        "label": "Makenna August player page",
+        "url": "https://12thman.com/sports/womens-soccer/roster/makenna-august/15428"
+      },
+      {
+        "label": "Texas A&M 2026 roster",
+        "url": "https://12thman.com/sports/soccer/roster"
+      }
+    ]
+  },
+  "Juliet Haras": {
+    "college": "Texas A&M",
+    "collegeJersey": "4",
+    "position": "D",
+    "classYear": "Freshman",
+    "hometown": "Glendora, Calif.",
+    "status": "Stats page live - verify row",
+    "nextStep": "Refresh Texas A&M stats",
+    "note": "Texas A&M's 2026 roster lists Haras as a freshman defender. The live stats page is JavaScript-rendered; no extractable player-stat row was verified for her in this pass.",
+    "sources": [
+      {
+        "label": "Texas A&M live stats page",
+        "url": "https://12thman.com/sports/soccer/stats"
+      },
+      {
+        "label": "Texas A&M WMT stats feed",
+        "url": "https://api.wmt.games/api/statistics/teams/624932/players"
+      },
+      {
+        "label": "Texas A&M 2026 roster",
+        "url": "https://12thman.com/sports/soccer/roster"
+      }
+    ]
+  },
+  "Sami Ruiz": {
+    "college": "Texas A&M",
+    "collegeJersey": "19",
+    "position": "M",
+    "classYear": "Freshman",
+    "hometown": "Corona, Calif.",
+    "status": "Stats page live - verify row",
+    "nextStep": "Refresh Texas A&M stats",
+    "note": "Texas A&M's 2026 roster lists Ruiz as a freshman midfielder. The live stats page is JavaScript-rendered; no extractable player-stat row was verified for her in this pass.",
+    "sources": [
+      {
+        "label": "Texas A&M live stats page",
+        "url": "https://12thman.com/sports/soccer/stats"
+      },
+      {
+        "label": "Texas A&M WMT stats feed",
+        "url": "https://api.wmt.games/api/statistics/teams/624932/players"
+      },
+      {
+        "label": "Texas A&M 2026 roster",
+        "url": "https://12thman.com/sports/soccer/roster"
+      }
+    ]
+  },
+  "Gen Dauphin": {
+    "college": "California Baptist University",
+    "collegeJersey": "1",
+    "position": "GK",
+    "classYear": "Freshman",
+    "hometown": "",
+    "status": "No 2026 stats yet",
+    "nextStep": "Monitor CBU stats",
+    "note": "CBU's official roster lists this player as Genevieve Dauphin, freshman goalkeeper. No 2026 player-stat row was available in the verified official sources.",
+    "sources": [
+      {
+        "label": "CBU 2026 roster",
+        "url": "https://cbulancers.com/sports/womens-soccer/roster"
+      },
+      {
+        "label": "CBU 2026 schedule",
+        "url": "https://cbulancers.com/sports/womens-soccer/schedule/text"
+      }
+    ]
+  },
+  "Jaelynn Hillenbrand": {
+    "college": "California Baptist University",
+    "collegeJersey": "13",
+    "position": "D",
+    "classYear": "Freshman",
+    "hometown": "",
+    "status": "No 2026 stats yet",
+    "nextStep": "Monitor CBU stats",
+    "note": "CBU's official roster lists Hillenbrand as a freshman defender. No 2026 player-stat row was available in the verified official sources.",
+    "sources": [
+      {
+        "label": "CBU 2026 roster",
+        "url": "https://cbulancers.com/sports/womens-soccer/roster"
+      },
+      {
+        "label": "CBU 2026 schedule",
+        "url": "https://cbulancers.com/sports/womens-soccer/schedule/text"
+      }
+    ]
+  },
+  "Makayla Benavidez": {
+    "college": "California Baptist University",
+    "collegeJersey": "33",
+    "position": "F/M",
+    "classYear": "Freshman",
+    "hometown": "",
+    "status": "No 2026 stats yet",
+    "nextStep": "Monitor CBU stats",
+    "note": "CBU's official roster spells the first name Mikayla Benavidez and lists her as a freshman forward/midfielder. No 2026 player-stat row was available in the verified official sources.",
+    "sources": [
+      {
+        "label": "CBU 2026 roster",
+        "url": "https://cbulancers.com/sports/womens-soccer/roster"
+      },
+      {
+        "label": "CBU 2026 schedule",
+        "url": "https://cbulancers.com/sports/womens-soccer/schedule/text"
+      }
+    ]
+  },
+  "Celeste Martinez": {
+    "college": "University of Oregon",
+    "collegeJersey": "28",
+    "position": "F",
+    "classYear": "Freshman",
+    "hometown": "Corona, Calif.",
+    "status": "No 2026 stats yet",
+    "nextStep": "Monitor Oregon stats",
+    "note": "Oregon's official roster lists Martinez as a freshman forward. No 2026 cumulative player-stat row was available in the verified official sources.",
+    "sources": [
+      {
+        "label": "Oregon 2026 roster",
+        "url": "https://goducks.com/sports/womens-soccer/roster"
+      },
+      {
+        "label": "Oregon 2026 schedule",
+        "url": "https://goducks.com/sports/womens-soccer/schedule"
+      }
+    ]
+  },
+  "Juliette Gomez": {
+    "college": "Texas Southern University",
+    "collegeJersey": "-",
+    "position": "M",
+    "classYear": "Freshman",
+    "hometown": "",
+    "status": "Official roster not found",
+    "nextStep": "Re-check Texas Southern roster",
+    "note": "The provided assignment maps Gomez/Gomes to Texas Southern, but the verified 2026 Texas Southern roster source did not show this player. No 2026 player-stat row was available.",
+    "sources": [
+      {
+        "label": "Texas Southern 2026 roster",
+        "url": "https://tsusports.com/sports/womens-soccer/roster"
+      },
+      {
+        "label": "Texas Southern stats page",
+        "url": "https://tsusports.com/sports/womens-soccer/stats"
+      }
+    ]
+  },
+  "Alannah Gonzales": {
+    "college": "San Diego State University",
+    "collegeJersey": "7",
+    "position": "F",
+    "classYear": "Freshman",
+    "hometown": "Fontana, Calif.",
+    "status": "No 2026 stats yet",
+    "nextStep": "Monitor SDSU stats",
+    "note": "San Diego State's official roster lists Gonzales as a freshman forward. No 2026 player-stat row was available in the verified official sources.",
+    "sources": [
+      {
+        "label": "Alannah Gonzales embedded player stats",
+        "url": "https://goaztecs.com/sports/womens-soccer/roster/player/alannah-gonzales#:~:text=Related-,Stats"
+      },
+      {
+        "label": "SDSU 2026 stats",
+        "url": "https://goaztecs.com/sports/womens-soccer/stats"
+      }
+    ]
+  },
+  "Litsy Alcocer": {
+    "college": "Santa Clara University",
+    "collegeJersey": "30",
+    "position": "F",
+    "classYear": "Freshman",
+    "hometown": "Garden Grove, Calif.",
+    "status": "No 2026 stats yet",
+    "nextStep": "Monitor Santa Clara stats",
+    "note": "Santa Clara's official roster lists Alcocer as a freshman forward. No 2026 player-stat row was available in the verified official sources.",
+    "sources": [
+      {
+        "label": "Santa Clara 2026 roster",
+        "url": "https://santaclarabroncos.com/sports/womens-soccer/roster"
+      },
+      {
+        "label": "Santa Clara 2026 schedule",
+        "url": "https://santaclarabroncos.com/sports/womens-soccer/schedule"
+      }
+    ]
+  },
+  "Alondra Talamantes": {
+    "college": "UC Santa Barbara",
+    "collegeJersey": "2",
+    "position": "F",
+    "classYear": "Freshman",
+    "hometown": "Fontana, Calif.",
+    "status": "No 2026 stats yet",
+    "nextStep": "Monitor UCSB stats",
+    "note": "UCSB's official player page lists Talamantes as a freshman forward and currently states no statistics are available for this season.",
+    "sources": [
+      {
+        "label": "Alondra Talamantes player page",
+        "url": "https://ucsbgauchos.com/roster.aspx?rp_id=8066"
+      },
+      {
+        "label": "UCSB 2026 roster",
+        "url": "https://ucsbgauchos.com/sports/womens-soccer/roster"
+      }
+    ]
+  },
+  "Abigail Coppolo": {
+    "college": "UC Riverside",
+    "collegeJersey": "20",
+    "position": "M",
+    "classYear": "Freshman",
+    "hometown": "La Verne, Calif.",
+    "status": "No 2026 stats yet",
+    "nextStep": "Monitor UC Riverside stats",
+    "note": "UC Riverside's official player page lists Coppolo as a freshman midfielder and currently states no statistics are available for this player.",
+    "sources": [
+      {
+        "label": "Abigail Coppolo player page",
+        "url": "https://gohighlanders.com/sports/womens-soccer/roster/abigail-coppolo/8163"
+      },
+      {
+        "label": "UC Riverside 2026 roster",
+        "url": "https://gohighlanders.com/sports/womens-soccer/roster"
+      }
+    ]
+  },
+  "Taylor Esparza": {
+    "college": "UC Irvine",
+    "collegeJersey": "32",
+    "position": "F/M",
+    "classYear": "Freshman",
+    "hometown": "Rancho Cucamonga, Calif.",
+    "status": "No 2026 stats yet",
+    "nextStep": "Monitor UC Irvine stats",
+    "note": "UC Irvine's official player page lists Esparza as a freshman forward/midfielder and currently states no statistics are available for this player.",
+    "sources": [
+      {
+        "label": "Taylor Esparza player page",
+        "url": "https://ucirvinesports.com/sports/womens-soccer/roster/taylor-esparza/7698"
+      },
+      {
+        "label": "UC Irvine 2026 stats API",
+        "url": "https://ucirvinesports.com/api/v2/Stats/womens-soccer/season/2026"
+      },
+      {
+        "label": "UC Irvine 2026 roster",
+        "url": "https://ucirvinesports.com/sports/womens-soccer/roster"
+      }
+    ]
+  },
+  "Mia Corona": {
+    "college": "UCLA",
+    "collegeJersey": "10",
+    "position": "MF",
+    "classYear": "Freshman",
+    "hometown": "Cypress, Calif.",
+    "status": "No 2026 stats yet",
+    "nextStep": "Monitor UCLA stats",
+    "note": "UCLA's official player page lists Corona as a freshman midfielder. No 2026 player-stat row was available in the verified official sources.",
+    "sources": [
+      {
+        "label": "Mia Corona player page",
+        "url": "https://uclabruins.com/sports/womens-soccer/roster/player/mia-corona"
+      },
+      {
+        "label": "UCLA 2026 schedule",
+        "url": "https://uclabruins.com/sports/womens-soccer/schedule"
+      }
+    ]
+  },
+  "Loralei Heldreth": {
+    "college": "UC Davis",
+    "collegeJersey": "33",
+    "position": "D",
+    "classYear": "Freshman",
+    "hometown": "Barstow, Calif.",
+    "status": "No 2026 stats yet",
+    "nextStep": "Monitor UC Davis stats",
+    "note": "UC Davis's official roster lists Heldreth as a freshman defender. No 2026 player-stat row was available in the verified official sources.",
+    "sources": [
+      {
+        "label": "UC Davis 2026 roster",
+        "url": "https://ucdavisaggies.com/sports/womens-soccer/roster"
+      },
+      {
+        "label": "UC Davis 2026 schedule",
+        "url": "https://ucdavisaggies.com/sports/womens-soccer/schedule"
+      }
+    ]
+  },
+  "Payton Henry": {
+    "college": "UC Davis",
+    "collegeJersey": "7",
+    "position": "M",
+    "classYear": "Freshman",
+    "hometown": "Canyon Lake, Calif.",
+    "status": "Stats posted",
+    "nextStep": "Refresh UC Davis stats",
+    "note": "UC Davis's official 2026 roster lists Payton Henry as a freshman midfielder from Canyon Lake, California.",
+    "sources": [
+      {
+        "label": "Payton Henry roster page",
+        "url": "https://ucdavisaggies.com/sports/womens-soccer/roster/payton-henry/20883"
+      },
+      {
+        "label": "UC Davis 2026 cumulative statistics",
+        "url": "https://ucdavisaggies.com/sports/womens-soccer/stats/2026"
+      },
+      {
+        "label": "UC Davis 2026 roster",
+        "url": "https://ucdavisaggies.com/sports/womens-soccer/roster"
+      }
+    ]
+  },
+  "Presley Henry": {
+    "college": "UC Davis",
+    "collegeJersey": "17",
+    "position": "F",
+    "classYear": "Freshman",
+    "hometown": "Canyon Lake, Calif.",
+    "status": "Stats posted",
+    "nextStep": "Refresh UC Davis stats",
+    "note": "UC Davis's official 2026 roster lists Presley Henry as a freshman forward from Canyon Lake, California.",
+    "sources": [
+      {
+        "label": "Presley Henry roster page",
+        "url": "https://ucdavisaggies.com/sports/womens-soccer/roster/presley-henry/20884"
+      },
+      {
+        "label": "UC Davis 2026 cumulative statistics",
+        "url": "https://ucdavisaggies.com/sports/womens-soccer/stats/2026"
+      },
+      {
+        "label": "UC Davis 2026 roster",
+        "url": "https://ucdavisaggies.com/sports/womens-soccer/roster"
+      }
+    ]
+  },
+  "Jasmine Aguilar": {
+    "college": "Cal State Los Angeles",
+    "collegeJersey": "-",
+    "position": "Position TBD",
+    "classYear": "Freshman",
+    "hometown": "",
+    "status": "Official roster not found",
+    "nextStep": "Re-check Cal State LA roster",
+    "note": "The provided assignment maps Aguilar to Cal State Los Angeles, but the verified Cal State LA sources did not show a 2026 roster/player page for her. The 2026 schedule begins Aug. 27, so player statistics were not available.",
+    "sources": [
+      {
+        "label": "Cal State LA 2026 schedule",
+        "url": "https://lagoldeneagles.com/sports/womens-soccer/schedule/2026"
+      },
+      {
+        "label": "Cal State LA women's soccer",
+        "url": "https://lagoldeneagles.com/sports/womens-soccer"
+      }
+    ]
+  },
+  "Riley Navarro": {
+    "college": "Saint Mary's College of California",
+    "collegeJersey": "14",
+    "position": "D",
+    "classYear": "Freshman",
+    "hometown": "San Dimas, Calif.",
+    "status": "No 2026 stats yet",
+    "nextStep": "Monitor Saint Mary's stats",
+    "note": "Saint Mary's official 2026 roster lists Navarro as a freshman defender. No 2026 player-stat row was available in the verified official sources.",
+    "sources": [
+      {
+        "label": "Saint Mary's 2026 roster",
+        "url": "https://smcgaels.com/sports/womens-soccer/roster/2026"
+      },
+      {
+        "label": "Saint Mary's 2026 schedule",
+        "url": "https://smcgaels.com/sports/womens-soccer/schedule/text"
+      }
+    ]
+  },
+  "Regan Ramirez": {
+    "college": "UC San Diego",
+    "collegeJersey": "-",
+    "position": "D",
+    "classYear": "Freshman",
+    "hometown": "",
+    "status": "Player stats live",
+    "nextStep": "Refresh UCSD player stats",
+    "note": "UC San Diego's official player page confirms Regan Ramirez as #10 Defender and exposes her current statistics in the embedded Stats section.",
+    "sources": [
+      {
+        "label": "Regan Ramirez embedded player stats",
+        "url": "https://ucsdtritons.com/sports/womens-soccer/roster/regan-ramirez/15100#sidearm-roster-player-stats"
+      },
+      {
+        "label": "UC San Diego Big West 2026 team stats",
+        "url": "https://bigwest.org/teamstats.aspx?path=wsoc&school=ucsd&year=2026"
+      },
+      {
+        "label": "UC San Diego 2026 roster",
+        "url": "https://ucsdtritons.com/sports/womens-soccer/roster"
+      },
+      {
+        "label": "UCSD newcomer announcement",
+        "url": "https://ucsdtritons.com/news/2026/7/1/womens-soccer-eight-new-faces-to-join-tritons-2026-roster.aspx"
+      }
+    ]
+  }
+};
+
+const teamStatsPages = [
+  { college: "Lipscomb University", label: "Official cumulative stats", url: "https://lipscombsports.com/sports/womens-soccer/stats/2026", status: "Live" },
+  { college: "Texas A&M", label: "Official live stats page", url: "https://12thman.com/sports/soccer/stats", status: "Live page" },
+  { college: "University of Texas", label: "Official stats page", url: "https://texaslonghorns.com/sports/womens-soccer/stats/2026", status: "Stats page" },
+  { college: "California Baptist University", label: "Official 2026 stats page", url: "https://cbulancers.com/sports/womens-soccer/stats/2026", status: "Live page" },
+  { college: "University of Oregon", label: "Official 2026 stats page", url: "https://goducks.com/sports/womens-soccer/stats/2026", status: "Live page" },
+  { college: "Texas Southern University", label: "Official stats page", url: "https://tsusports.com/sports/womens-soccer/stats", status: "Check current season" },
+  { college: "San Diego State University", label: "Official stats page", url: "https://goaztecs.com/sports/womens-soccer/stats", status: "Stats page" },
+  { college: "Santa Clara University", label: "Official stats page", url: "https://santaclarabroncos.com/sports/womens-soccer/stats/2026", status: "Pending rows" },
+  { college: "UC Santa Barbara", label: "Official 2026 stats page", url: "https://ucsbgauchos.com/sports/womens-soccer/stats/2026", status: "Live page" },
+  { college: "UC Riverside", label: "Official 2026 stats page", url: "https://gohighlanders.com/sports/wsoc/stats/2026", status: "Live page" },
+  { college: "UC Irvine", label: "Official 2026 stats page", url: "https://ucirvinesports.com/sports/womens-soccer/stats/2026", status: "Live page" },
+  { college: "UCLA", label: "Official 2026 stats page", url: "https://uclabruins.com/sports/womens-soccer/stats/season/2026", status: "Live page" },
+  { college: "UC Davis", label: "Big West 2026 team stats", url: "https://bigwest.org/teamstats.aspx?conf=true&path=wsoc&school=ucdavis&year=2026", status: "Conference shell" },
+  { college: "Cal State Los Angeles", label: "Official 2026 stats page", url: "https://lagoldeneagles.com/sports/womens-soccer/stats/2026", status: "Live page" },
+  { college: "Saint Mary's College of California", label: "Official 2026 stats page", url: "https://smcgaels.com/sports/womens-soccer/stats/2026", status: "Live page" },
+  { college: "UC San Diego", label: "Big West 2026 team stats", url: "https://bigwest.org/teamstats.aspx?path=wsoc&school=ucsd&year=2026", status: "Live shell" }
+  ,
+  { college: "University of Kentucky", label: "Official 2026 cumulative stats", url: "https://ukathletics.com/sports/wsoc/cumestats/season/2026/", status: "Live page" },
+  { college: "Cal State Bakersfield", label: "Official stats page", url: "https://gorunners.com/sports/womens-soccer/stats", status: "Live page" },
+  { college: "Arizona State University", label: "Official soccer stats page", url: "https://thesundevils.com/sports/soccer/stats", status: "Live page" }
+];
+
+const teamSchedulePages = {
+  "Arizona State University": "https://thesundevils.com/sports/soccer/schedule",
+  "Cal State Bakersfield": "https://gorunners.com/sports/womens-soccer/schedule/2026",
+  "Cal State Los Angeles": "https://lagoldeneagles.com/sports/womens-soccer/schedule/2026",
+  "California Baptist University": "https://cbulancers.com/sports/womens-soccer/schedule/2026",
+  "Lipscomb University": "https://lipscombsports.com/sports/womens-soccer/schedule/2026",
+  "Saint Mary's College of California": "https://smcgaels.com/sports/womens-soccer/schedule/2026",
+  "San Diego State University": "https://goaztecs.com/sports/womens-soccer/schedule",
+  "Santa Clara University": "https://santaclarabroncos.com/sports/womens-soccer/schedule/2026",
+  "Texas A&M": "https://12thman.com/sports/soccer/schedule",
+  "Texas Southern University": "https://tsusports.com/sports/womens-soccer/schedule/2026",
+  "UC Davis": "https://ucdavisaggies.com/sports/womens-soccer/schedule/2026",
+  "UC Irvine": "https://ucirvinesports.com/sports/womens-soccer/schedule/2026",
+  "UC Riverside": "https://gohighlanders.com/sports/wsoc/schedule/2026",
+  "UC San Diego": "https://ucsdtritons.com/sports/womens-soccer/schedule/2026",
+  "UC Santa Barbara": "https://ucsbgauchos.com/sports/womens-soccer/schedule/2026",
+  "UCLA": "https://uclabruins.com/sports/womens-soccer/schedule/2026",
+  "University of Kentucky": "https://ukathletics.com/sports/wsoc/schedule/",
+  "University of Oregon": "https://goducks.com/sports/womens-soccer/schedule/2026",
+  "University of Texas": "https://texaslonghorns.com/sports/womens-soccer/schedule/2026"
+};
+
+const nextGames = {
+  "Arizona State University": {},
+  "Cal State Bakersfield": {},
+  "Cal State Los Angeles": {},
+  "California Baptist University": {},
+  "Lipscomb University": {},
+  "Saint Mary's College of California": {},
+  "San Diego State University": {},
+  "Santa Clara University": {},
+  "Texas A&M": {},
+  "Texas Southern University": {},
+  "UC Davis": {},
+  "UC Irvine": {},
+  "UC Riverside": {},
+  "UC San Diego": {},
+  "UC Santa Barbara": {},
+  "UCLA": {},
+  "University of Kentucky": {},
+  "University of Oregon": {},
+  "University of Texas": {}
+};
+
+function todayLocalDate(){
+  const now=new Date();
+  return [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+}
+
+function upcomingGameFor(college){
+  const game=nextGames[college];
+  if(!game?.dateTime)return {};
+  return game.dateTime.slice(0,10)>=todayLocalDate()?game:{};
+}
+
+const collegeThemes = {
+  "Arizona State University": { primary: "#8C1D40", secondary: "#FFC627", soft: "#FFF7E3" },
+  "Cal State Bakersfield": { primary: "#003594", secondary: "#FFB81C", soft: "#F2F6FF" },
+  "Cal State Los Angeles": { primary: "#111111", secondary: "#F2A900", soft: "#FFF9E8" },
+  "California Baptist University": { primary: "#00205B", secondary: "#C69214", soft: "#F3F6FB" },
+  "Lipscomb University": { primary: "#331E54", secondary: "#F4C300", soft: "#F8F5FC" },
+  "Saint Mary's College of California": { primary: "#D50032", secondary: "#002855", soft: "#FFF3F6" },
+  "San Diego State University": { primary: "#A6192E", secondary: "#111111", soft: "#FFF4F5" },
+  "Santa Clara University": { primary: "#862633", secondary: "#FFFFFF", soft: "#FFF5F6" },
+  "Texas A&M": { primary: "#500000", secondary: "#FFFFFF", soft: "#FBF4F4" },
+  "Texas Southern University": { primary: "#6A0032", secondary: "#B2B4B2", soft: "#FBF3F7" },
+  "UC Davis": { primary: "#022851", secondary: "#FFBF00", soft: "#F2F6FA" },
+  "UC Irvine": { primary: "#0C2340", secondary: "#FFC72C", soft: "#F3F7FA" },
+  "UC Riverside": { primary: "#003DA5", secondary: "#FFB81C", soft: "#F2F7FF" },
+  "UC San Diego": { primary: "#182B49", secondary: "#C69214", soft: "#F3F6FA" },
+  "UC Santa Barbara": { primary: "#003660", secondary: "#FEBC11", soft: "#F2F7FA" },
+  "UCLA": { primary: "#2774AE", secondary: "#FFD100", soft: "#F1F8FC" },
+  "University of Kentucky": { primary: "#0033A0", secondary: "#FFFFFF", soft: "#F2F6FF" },
+  "University of Oregon": { primary: "#154733", secondary: "#FEE123", soft: "#F2F8F4" },
+  "University of Texas": { primary: "#BF5700", secondary: "#FFFFFF", soft: "#FFF5EE" }
+};
+
+const profileImages = {
+  "Abigail Coppolo": "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fgohighlanders.com%2Fimages%2F2026%2F8%2F10%2FCoppolo.jpg&width=1600&type=jpeg",
+  "Abbie Kelly": "https://thesundevils.com/imgproxy/kraeMogK28hgaoEYFg0NNQC6WnAQen-XaD15KdXX8mc/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3RoZXN1bmRldmlscy1jb20tcHJvZC8yMDI2LzA3LzMxL21mMDFYTlRxWklOMVNhaGZJb3lHVWdLcXB3T2VpZG52b0dFVWxna2YuanBn.jpg",
+  "Alannah Gonzales": "https://goaztecs.com/imgproxy/0-9u-jcFZJc3YtsGl_RQJ56gVPai8OZKigysEXQAPv4/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3Nkc3UtcHJvZC8yMDI2LzA3LzMxL0ZKU3N5NDF4QURjRmg4WmdNc0JSSG90cjJzWXlHTnRnb1I0YzhrdDcuanBn.jpg",
+  "Alondra Talamantes": "https://ucsbgauchos.com/images/2026/7/28/98524838_Alondra-Talamantes_WSOC-Headshots_2026_2207_0025.jpg",
+  "Celeste Martinez": "https://goducks.com/images/2026/8/6/Martinez_Celeste26crop.jpg",
+  "Eleanor Haras": "https://gorunners.com/images/2026/7/28/Eleanor_Haras_DD___3_.jpg",
+  "Gen Dauphin": "https://cbulancers.com/images/2026/7/28/Genevieve_Dauphin.jpg",
+  "Haylee Dean": "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flipscombsports.com%2Fimages%2F2026%2F8%2F6%2Fhayleedean.jpg&width=1600&type=jpeg",
+  "Jaelynn Hillenbrand": "https://cbulancers.com/images/2026/7/28/Jaelynn_Hillenbrand.jpg",
+  "Jasmine Aguilar": "https://lagoldeneagles.com/images/2026/8/28/Jaiden_Aguilar__Women_s_Soccer.jpg",
+  "Juliet Haras": "https://12thman.com/imgproxy/rTAmfzzT9gpGQIx43lnas-1dubFXA6A_V2AFZI4bgYM/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tLzEydGhtYW4tY29tLXByb2QvMjAyNi8wNy8yOC95anpUajNTMEdwRjdsMEtJYjZFVFR1RkhTNG1BVGtJY3A4M0tsVlo1LmpwZw.jpg",
+  "Juliette Gomez": "https://tsusports.com/images/2026/7/27/11-Juliette_Gomez.JPG",
+  "Kinsley Whitecavage": "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Flipscombsports.com%2Fimages%2F2026%2F8%2F6%2Fkinsleywhitecavage.jpg&width=1600&type=jpeg",
+  "Kyla Dawn": "https://ukathletics.com/imgproxy/W8Gx3slnlKY6HUJnYDjCW5la16TogA-ZxhOY0jWmkIk/fit/600/800/ce/0/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3VrYXRobGV0aWNzLWNvbS8yMDI2LzA3LzJjY2QwODBiLTIwMjZfa3lsYWRhd25fMDJlai1zY2FsZWQuanBn.png",
+  "Litsy Alcocer": "https://santaclarabroncos.com/images/2026/8/6/Litsy-Alcocer-AJT_0065.JPG",
+  "Loralei Heldreth": "https://ucdavisaggies.com/images/2026/8/7/Heldreth_Loralei_Cropped-07.jpg",
+  "Makayla Benavidez": "https://cbulancers.com/images/2026/7/28/Mikayla_Benavidez.jpg",
+  "Makenna August": "https://12thman.com/imgproxy/c84RRs8A_onCgBgxkrdjgZN31vF1xLdzKLeSwbJHZiE/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tLzEydGhtYW4tY29tLXByb2QvMjAyNi8wNy8yOC9iaUlMa0NqdGJDSmVhMU9ha0ZJOXVtVjRWaE4xdVRNc1NINll4SDJDLmpwZw.jpg",
+  "Mia Corona": "https://uclabruins.com/imgproxy/OoJnCeC2Lq9hI6xGo7RQwjYoFupfyHvntsmO1LMplxs/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3VjbGFicnVpbnMtY29tLXByb2QvMjAyNi8wOC8wMy9NZFJKdWFSV2xGUHJobXF3dUpIUHNKZEpuTXNRa05MMHZ1ZXI2VnhILmpwZw.jpg",
+  "Paige Mouw": "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Ftexassports_com%2Fimages%2F2026%2F8%2F3%2FMouw_Paige-2026_Cropped_JIkV7.jpg&width=1600&type=jpeg",
+  "Payton Henry": "https://ucdavisaggies.com/images/2026/8/7/Henry__Payton_Cropped_Headshot-05.jpg",
+  "Presley Henry": "https://ucdavisaggies.com/images/2026/8/7/Henry__Presley_Cropped_Headshot-06.jpg",
+  "Regan Ramirez": "https://ucsdtritons.com/images/2026/8/12/Ramirez_Regan.jpg",
+  "Riley Navarro": "https://smcgaels.com/images/2026/8/4/Riley_Navarro_Cropped.png",
+  "Sami Ruiz": "https://12thman.com/imgproxy/NLyolbudTTNxYFltHHw6dAEJ36UQceXQgZj231ruRZk/rs:fit:1980:0:0:0/g:ce:0:0/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tLzEydGhtYW4tY29tLXByb2QvMjAyNi8wNy8yOC83WkNMMU1YR2h5R1VKcTdnVmZaMFVVejc5aGY3ZGNaM1dTZjc2MmtrLmpwZw.jpg",
+  "Taylor Esparza": "https://images.sidearmdev.com/resize?url=https%3A%2F%2Fdxbhsrqyrr690.cloudfront.net%2Fsidearm.nextgen.sites%2Fucirvine.sidearmsports.com%2Fimages%2F2026%2F7%2F25%2F32esparza26.jpg&width=1600&type=jpeg"
+};
+
+const playerAwards = {
+  "Kinsley Whitecavage": [{name:"2026 ASUN All-Freshman Team", group:"ASUN", url:"https://lipscombsports.com/news/2026/11/4/womens-soccer-four-womens-soccer-standouts-recognized-on-asun-postseason-awards-four-named-academic-all-asun"},{name:"2026 ASUN All-Tournament Team", group:"ASUN", url:"https://asunsports.org/news/2026/11/13/lipscomb-defeats-fgcu-wsoc-championship-2026.aspx"}],
+  "Haylee Dean": [{name:"2026 ASUN All-Tournament Team", group:"ASUN", url:"https://asunsports.org/news/2026/11/13/lipscomb-defeats-fgcu-wsoc-championship-2026.aspx"}],
+  "Kyla Dawn": [{name:"2026 Second Team All-SEC", group:"SEC", url:"https://ukathletics.com/news/2026/11/05/four-cats-garner-all-sec-accolades/"},{name:"2026 SEC All-Freshman Team", group:"SEC", url:"https://ukathletics.com/news/2026/11/05/four-cats-garner-all-sec-accolades/"},{name:"SEC Freshman of the Week, August 24, 2026", group:"SEC", url:"https://ukathletics.com/news/2026/08/24/kyla-dawn-named-sec-freshman-of-the-week/"}],
+  "Litsy Alcocer": [{name:"2026 Second Team All-WCC", group:"WCC", url:"https://santaclarabroncos.com/news/2026/11/10/womens-soccer-schoennauers-offensive-player-of-the-year-nod-leads-six-broncos-on-all-wcc-teams.aspx"},{name:"2026 WCC All-Freshman Team", group:"WCC", url:"https://santaclarabroncos.com/news/2026/11/10/womens-soccer-schoennauers-offensive-player-of-the-year-nod-leads-six-broncos-on-all-wcc-teams.aspx"}],
+  "Jaelynn Hillenbrand": [{name:"2026 Second Team All-West Region", group:"REGION", url:"https://bigwest.org/news/2026/12/8/the-big-west-celebrates-17-womens-soccer-all-west-region-student-athletes.aspx"},{name:"2026 Big West All-Rookie Team", group:"BIG WEST", url:"https://cbulancers.com/news/2026/11/3/womens-soccer-o-brien-named-big-west-goalkeeper-of-the-year-four-lancers-earn-conference-honors"}],
+  "Juliette Gomez": [{name:"SWAC Defensive Player of the Week, August 2026", group:"SWAC", url:"https://tsusports.com/news/2026/8/18/womens-soccer-tsu-soccer-trio-earns-swac-honors.aspx"}],
+  "Mia Corona": [{name:"2026 TopDrawerSoccer Preseason Freshman Team", group:"TDS", url:"https://kuathletics.com/documents/download/2026/11/25/UCLA_Game_Notes.pdf"}]
+};
+
+const playerNews = {
+  "Abigail Coppolo": [
+    { title: "UCR player profile and prep honors", url: "https://gohighlanders.com/sports/womens-soccer/roster/abigail-coppolo/8163", summary: "UCR lists Coppolo as a two-time First Team All-Palomares League selection, Division 2 All-CIF honoree, and two-time varsity team MVP." },
+    { title: "UCR season opener recap", url: "https://gohighlanders.com/news/2026/8/12/womens-soccer-womens-soccer-opens-season-with-loss-to-northern-arizona", summary: "UCR's opener recap highlighted Coppolo's 82nd-minute attempt, which rolled narrowly wide of the near post." }
+  ],
+  "Abbie Kelly": [
+    { title: "Arizona State signing class", url: "https://thesundevils.com/news/2025/11/20/six-prep-student-athletes-put-pens-to-paper-set-to-join-sun-devil-soccer", summary: "Arizona State introduced Kelly as a four-year varsity defender, CIF champion, and three-time ECNL national finalist." }
+  ],
+  "Alondra Talamantes": [
+    { title: "UCSB exhibition recap", url: "https://ucsbgauchos.com/news/2026/8/8/womens-soccer-two-second-half-goals-propel-gauchos-to-victory-in-lone-tune-up.aspx", summary: "UCSB's exhibition recap noted a close-range Talamantes effort that forced a save." },
+    { title: "UCSB 2026 signing class", url: "https://ucsbgauchos.com/news/2025/11/25/womens-soccer-womens-soccer-adds-six-to-2026-class.aspx", summary: "UCSB introduced Talamantes in its six-player 2026 signing class." }
+  ],
+  "Celeste Martinez": [
+    { title: "Oregon 2026 signing class", url: "https://goducks.com/news/2025/11/13/womens-soccer-eleven-players-sign-with-oregon-soccer", summary: "Oregon announced Martinez as a 5-foot-4 forward from Corona in its 2026 class." }
+  ],
+  "Haylee Dean": [
+    { title: "ASUN championship and All-Tournament Team", url: "https://asunsports.org/news/2026/11/13/lipscomb-defeats-fgcu-wsoc-championship-2026.aspx", summary: "Dean scored the winning goal in the 2026 ASUN championship and was named to the All-Tournament Team." },
+    { title: "Lipscomb beats Arkansas State", url: "https://lipscombsports.com/news/2026/8/13/womens-soccer-bisons-secure-season-home-opener-1-0-against-arkansas-state", summary: "Lipscomb credited Dean with an assist on the match-winning goal against Arkansas State." }
+  ],
+  "Kinsley Whitecavage": [
+    { title: "ASUN All-Tournament Team", url: "https://asunsports.org/news/2026/11/13/lipscomb-defeats-fgcu-wsoc-championship-2026.aspx", summary: "Whitecavage earned 2026 ASUN All-Tournament Team recognition as Lipscomb won the conference championship." },
+    { title: "Lipscomb shuts out Oregon State", url: "https://lipscombsports.com/news/2026/8/16/womens-soccer-lipscomb-shuts-out-oregon-state-2-0-for-statement-win", summary: "Lipscomb's recap noted Whitecavage's 52nd-minute shot on goal in the 2-0 win over Oregon State." }
+  ],
+  "Kyla Dawn": [
+    { title: "Second Team All-SEC and All-Freshman", url: "https://ukathletics.com/news/2026/11/05/four-cats-garner-all-sec-accolades/", summary: "Kentucky announced Dawn's 2026 Second Team All-SEC and SEC All-Freshman Team honors." },
+    { title: "SEC Freshman of the Week", url: "https://ukathletics.com/news/2026/08/24/kyla-dawn-named-sec-freshman-of-the-week/", summary: "Dawn earned SEC Freshman of the Week recognition on August 24, 2026." },
+    { title: "Kentucky 2026 signing class", url: "https://ukathletics.com/news/2025/11/13/kentucky-womens-soccer-signs-six-to-class-of-2026/", summary: "Kentucky introduced Dawn among six 2026 signees before her two-goal, two-assist start to the season." }
+  ],
+  "Makenna August": [
+    { title: "Texas A&M wins at Rice", url: "https://12thman.com/news/2026/08/13/shuttleworth-era-starts-with-2-1-victory-at-rice", summary: "Texas A&M named August among five freshmen who started the season-opening win at Rice." },
+    { title: "Texas A&M final tune-up", url: "https://12thman.com/news/2026/08/8/aggies-complete-final-tune-up-saturday", summary: "The Aggies credited August with four first-half saves in the exhibition at Texas." }
+  ],
+  "Juliet Haras": [
+    { title: "First collegiate start", url: "https://d1e6xbptvrg0sy.cloudfront.net/news/2026/09/7/aggies-get-back-on-track-with-4-0-triumph-over-sfa-at-ellis-field", summary: "Texas A&M noted Haras's first collegiate start in its win over SFA." },
+    { title: "Texas A&M 2026 signing class", url: "https://12thman.com/news/2025/11/17/aggies-ink-elite-class-of-seven-for-2026-campaign", summary: "Texas A&M introduced Haras as a Legends FC defender from Glendora in its seven-player class." }
+  ],
+  "Regan Ramirez": [
+    { title: "UCSD introduces eight newcomers", url: "https://ucsdtritons.com/news/2026/7/1/womens-soccer-eight-new-faces-to-join-tritons-2026-roster.aspx", summary: "UC San Diego introduced the player as Regan Ramirez among eight additions to its 2026 roster." }
+  ],
+  "Litsy Alcocer": [
+    { title: "All-WCC and All-Freshman honors", url: "https://santaclarabroncos.com/news/2026/11/10/womens-soccer-schoennauers-offensive-player-of-the-year-nod-leads-six-broncos-on-all-wcc-teams.aspx", summary: "Alcocer earned 2026 Second Team All-WCC and WCC All-Freshman Team honors." }
+  ],
+  "Jaelynn Hillenbrand": [
+    { title: "All-West Region and Big West All-Rookie", url: "https://bigwest.org/news/2026/12/8/the-big-west-celebrates-17-womens-soccer-all-west-region-student-athletes.aspx", summary: "Hillenbrand earned 2026 Second Team All-West Region and Big West All-Rookie Team honors." }
+  ],
+  "Mia Corona": [
+    { title: "UCLA season notes and honors", url: "https://kuathletics.com/documents/download/2026/11/25/UCLA_Game_Notes.pdf", summary: "UCLA's 2026 game notes list Corona on the TopDrawerSoccer Preseason Freshman Team and describe her U.S. U-17 World Cup participation." }
+  ],
+  "Alannah Gonzales": [
+    { title: "SDSU profile and prep honors", url: "https://goaztecs.com/sports/womens-soccer/roster/player/alannah-gonzales", summary: "SDSU lists her All-CIF Southern Section Division I and three First Team All-Baseline League honors." }
+  ],
+  "Juliette Gomez": [
+    { title: "SWAC Defensive Player of the Week", url: "https://tsusports.com/news/2026/8/18/womens-soccer-tsu-soccer-trio-earns-swac-honors.aspx", summary: "Texas Southern reported Gomez's SWAC Defensive Player of the Week honor in August 2026." }
+  ],
+  "Eleanor Haras": [
+    { title: "CSUB profile and prep honors", url: "https://gorunners.com/sports/womens-soccer/roster/eleanor-haras/9160", summary: "CSUB lists First Team All-Palomares League honors in 2025 and 2026 and Second Team SGV All-Area in 2025." }
+  ],
+  "Sami Ruiz": [
+    { title: "Texas A&M 2026 signing class", url: "https://12thman.com/news/2025/11/17/aggies-ink-elite-class-of-seven-for-2026-campaign", summary: "Texas A&M introduced Ruiz as a Legends FC midfielder from Corona in its seven-player class." }
+  ]
+};
+
+const keyMatchups = [
+  { dateTime: "2026-08-12T19:00:00", date: "Aug 12, 2026", time: "7:00 PM", away: "San Diego State University", home: "UC San Diego", source: "UC San Diego schedule", url: "https://ucsdtritons.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-08-20T17:00:00", date: "Aug 20, 2026", time: "5:00 PM", away: "UC Davis", home: "Saint Mary's College of California", source: "Saint Mary's schedule", url: "https://smcgaels.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-08-20T19:00:00", date: "Aug 20, 2026", time: "7:00 PM MT", away: "University of Texas", home: "Arizona State University", source: "Texas schedule", url: "https://texaslonghorns.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-08-20T19:30:00", date: "Aug 20, 2026", time: "7:30 PM", away: "University of Oregon", home: "Santa Clara University", source: "Santa Clara schedule", url: "https://santaclarabroncos.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-08-27T17:00:00", date: "Aug 27, 2026", time: "5:00 PM", away: "UC Davis", home: "Santa Clara University", source: "Santa Clara schedule", url: "https://santaclarabroncos.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-08-27T19:00:00", date: "Aug 27, 2026", time: "7:00 PM", away: "UC Santa Barbara", home: "California Baptist University", source: "UCSB schedule", url: "https://ucsbgauchos.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-08-30T13:00:00", date: "Aug 30, 2026", time: "1:00 PM", away: "UCLA", home: "Santa Clara University", source: "Santa Clara schedule", url: "https://santaclarabroncos.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-08-30T19:00:00", date: "Aug 30, 2026", time: "7:00 PM", away: "UC Santa Barbara", home: "UC Davis", source: "UCSB schedule", url: "https://ucsbgauchos.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-09-26T19:00:00", date: "Sep 26, 2026", time: "7:00 PM", away: "Cal State Bakersfield", home: "UC Irvine", source: "Cal State Bakersfield schedule", url: "https://gorunners.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-09-26T19:00:00", date: "Sep 26, 2026", time: "7:00 PM", away: "California Baptist University", home: "UC Riverside", source: "UC Riverside schedule", url: "https://gohighlanders.com/sports/wsoc/schedule/2026" },
+  { dateTime: "2026-09-30T19:00:00", date: "Sep 30, 2026", time: "7:00 PM", away: "UC San Diego", home: "California Baptist University", source: "UC San Diego schedule", url: "https://ucsdtritons.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-09-30T19:00:00", date: "Sep 30, 2026", time: "7:00 PM", away: "UC Santa Barbara", home: "Cal State Bakersfield", source: "UCSB schedule", url: "https://ucsbgauchos.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-10-02T18:00:00", date: "Oct 2, 2026", time: "6:00 PM", away: "UCLA", home: "University of Oregon", source: "Oregon schedule", url: "https://goducks.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-10-03T14:00:00", date: "Oct 3, 2026", time: "2:00 PM", away: "UC Santa Barbara", home: "California Baptist University", source: "UCSB schedule", url: "https://ucsbgauchos.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-10-03T19:00:00", date: "Oct 3, 2026", time: "7:00 PM", away: "UC Irvine", home: "UC Riverside", source: "UC Riverside schedule", url: "https://gohighlanders.com/sports/wsoc/schedule/2026" },
+  { dateTime: "2026-10-04T14:00:00", date: "Oct 4, 2026", time: "2:00 PM CT", away: "University of Texas", home: "University of Kentucky", source: "Texas schedule", url: "https://texaslonghorns.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-10-14T18:00:00", date: "Oct 14, 2026", time: "6:00 PM", away: "UC Irvine", home: "UC Santa Barbara", source: "UCSB schedule", url: "https://ucsbgauchos.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-10-14T19:00:00", date: "Oct 14, 2026", time: "7:00 PM", away: "UC Riverside", home: "Cal State Bakersfield", source: "Cal State Bakersfield schedule", url: "https://gorunners.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-10-17T19:00:00", date: "Oct 17, 2026", time: "7:00 PM", away: "UC San Diego", home: "UC Santa Barbara", source: "UC San Diego schedule", url: "https://ucsdtritons.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-10-17T19:00:00", date: "Oct 17, 2026", time: "7:00 PM", away: "UC Irvine", home: "California Baptist University", source: "California Baptist schedule", url: "https://cbulancers.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-10-24T13:00:00", date: "Oct 24, 2026", time: "1:00 PM", away: "Saint Mary's College of California", home: "Santa Clara University", source: "Santa Clara schedule", url: "https://santaclarabroncos.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-10-24T19:00:00", date: "Oct 24, 2026", time: "7:00 PM", away: "Cal State Bakersfield", home: "California Baptist University", source: "Cal State Bakersfield schedule", url: "https://gorunners.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-10-28T19:00:00", date: "Oct 28, 2026", time: "7:00 PM", away: "UC San Diego", home: "Cal State Bakersfield", source: "UC San Diego schedule", url: "https://ucsdtritons.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-10-31T13:00:00", date: "Oct 31, 2026", time: "1:00 PM", away: "UC Santa Barbara", home: "UC Riverside", source: "UCSB schedule", url: "https://ucsbgauchos.com/sports/womens-soccer/schedule/2026" },
+  { dateTime: "2026-10-31T19:00:00", date: "Oct 31, 2026", time: "7:00 PM", away: "UC Irvine", home: "UC San Diego", source: "UC San Diego schedule", url: "https://ucsdtritons.com/sports/womens-soccer/schedule/2026" }
+].sort((a, b) => a.dateTime.localeCompare(b.dateTime));
+
+function teamStatsFor(college) {
+  return teamStatsPages.find(page => page.college === college);
+}
+
+function scheduleFor(college) {
+  return teamSchedulePages[college] || null;
+}
+
+const conferencesByCollege = {
+  "Arizona State University": "Big 12",
+  "Cal State Bakersfield": "Big West",
+  "Cal State Los Angeles": "CCAA",
+  "California Baptist University": "Big West",
+  "Lipscomb University": "ASUN",
+  "Saint Mary's College of California": "WCC",
+  "San Diego State University": "Mountain West",
+  "Santa Clara University": "WCC",
+  "Texas A&M": "SEC",
+  "Texas Southern University": "SWAC",
+  "UC Davis": "Mountain West",
+  "UC Irvine": "Big West",
+  "UC Riverside": "Big West",
+  "UC San Diego": "Big West",
+  "UC Santa Barbara": "Big West",
+  "UCLA": "Big Ten",
+  "University of Kentucky": "SEC",
+  "University of Oregon": "Big Ten",
+  "University of Texas": "SEC"
+};
+
+function conferenceFor(college) {
+  return conferencesByCollege[college] || "TBD";
+}
+
+function sourceStatusFor(page) {
+  if (!page) return { status: "Stats source pending", nextStep: "Add official stats link" };
+  if (page.status === "Live page" || page.status === "Live" || page.status === "Stats page") return { status: "Stats page linked", nextStep: "Check official stats page" };
+  if (page.status === "Schedule links") return { status: "Live-stat links", nextStep: "Open schedule live stats" };
+  if (page.status === "Stats hub") return { status: "Stats hub linked", nextStep: "Open stats hub" };
+  return { status: "Stats source linked", nextStep: "Check linked stats source" };
+}
+
+function refreshFromStatsSource(player) {
+  if (player.statusType === "live" || player.statsChecked) return player;
+  const page = teamStatsFor(player.college);
+  if (!page) return player;
+  const sourceStatus = sourceStatusFor(page);
+  return {
+    ...player,
+    status: sourceStatus.status,
+    nextStep: `${sourceStatus.nextStep}: ${player.college}`,
+    note: `${player.note} Official team stats source is linked for this school; player row still needs stat-line verification.`,
+    sources: player.sources.some(source => source.url === page.url)
+      ? player.sources
+      : [...player.sources, { label: `Team stats: ${page.label}`, url: page.url }]
+  };
+}
+
+const players = rosterSource.map(player => {
+  const verified = currentStats[player.name] || verifiedStats[player.name];
+  const profile = officialProfiles[player.name] || {};
+  const assignedCollege = collegeAssignments[player.name];
+  const playerCollege = verified?.college || profile.college || assignedCollege || "College TBD";
+  const nextGame = upcomingGameFor(playerCollege);
+  const base = {
+    id: player.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    name: player.name,
+    college: playerCollege,
+    conference: conferenceFor(playerCollege),
+    nextGameDateTime: nextGame.dateTime || null,
+    nextGameLabel: nextGame.date && nextGame.time ? `${nextGame.date} · ${nextGame.time}` : "Schedule TBD",
+    nextGameOpponent: nextGame.opponent || "Check official schedule",
+    watchLabel: nextGame.watchLabel || "Broadcast TBD",
+    watchUrl: nextGame.watchUrl || null,
+    jersey: profile.collegeJersey || player.jersey || "-",
+    position: profile.position || player.position || "Position TBD",
+    classYear: profile.classYear || `Class of ${player.gradYear}`,
+    hometown: profile.hometown || "",
+    status: profile.status || (assignedCollege ? "College assigned" : "Roster loaded"),
+    statusType: "pending",
+    gp: null,
+    gs: null,
+    min: null,
+    goals: null,
+    assists: null,
+    points: null,
+    shots: null,
+    sog: null,
+    yellowCards: null,
+    redCards: null,
+    nextStep: profile.nextStep || (assignedCollege ? "Verify 2026 college stats" : "Add college and verify stats"),
+    note: profile.note || (assignedCollege
+      ? `${player.name} is mapped to ${assignedCollege} from the provided college assignment list. 2026 college-stat verification is still pending for this row.`
+      : `${player.name} is included on the Legends FC G2008 ECNL roster source. College and 2026 college-stat verification are still pending for this row.`),
+    sources: profile.sources || [
+      { label: "Legends FC roster source", url: "https://legendsfc08-roster.taplink.ws/" },
+      { label: "Indexed Legends FC G2008 ECNL roster", url: "https://sportsrecruits.com/organization/legendsfc/legends_fc_g_2008_ecnl" }
+    ]
+  };
+
+  if (!verified) return refreshFromStatsSource(base);
+  const merged = {
+    ...base,
+    ...verified,
+    jersey: verified.collegeJersey || base.jersey,
+    legendsJersey: player.jersey || "-",
+    legendsPosition: player.position,
+    rosterClass: `Class of ${player.gradYear}`
+  };
+  merged.conference = conferenceFor(merged.college);
+  const verifiedNextGame = upcomingGameFor(merged.college);
+  merged.nextGameDateTime = verifiedNextGame.dateTime || null;
+  merged.nextGameLabel = verifiedNextGame.date && verifiedNextGame.time ? `${verifiedNextGame.date} · ${verifiedNextGame.time}` : "Schedule TBD";
+  merged.nextGameOpponent = verifiedNextGame.opponent || "Check official schedule";
+  merged.watchLabel = verifiedNextGame.watchLabel || "Broadcast TBD";
+  merged.watchUrl = verifiedNextGame.watchUrl || null;
+  return refreshFromStatsSource(merged);
+});
+players.forEach(player=>{const appearances=player.gp??0;player.minutesPerGame=appearances>0&&player.min!==null&&player.min!==undefined?player.min/appearances:null});
+const filterColumns=[
+  {key:"college",label:"College"},
+  {key:"nextGameLabel",label:"Next game"},
+  {key:"watchLabel",label:"Watch"},
+  {key:"conference",label:"Conference"},
+  {key:"position",label:"Position"},
+  {key:"status",label:"Status"},
+  {key:"gp",label:"GP"},
+  {key:"gs",label:"GS"},
+  {key:"min",label:"MIN"},
+  {key:"minutesPerGame",label:"MIN / GP"},
+  {key:"goals",label:"G"},
+  {key:"assists",label:"A"},
+  {key:"points",label:"PTS"},
+  {key:"shots",label:"Shots"},
+  {key:"sog",label:"SOG"},
+  {key:"yellowCards",label:"YC"},
+  {key:"redCards",label:"RC"}
+];
+const state={query:"",filterKey:"all",filterValue:"all",selectedId:players[0].id,selectedCollege:null,sortKey:"minutesPerGame",sortDir:"desc"};
+const el={rows:document.getElementById("playerRows"),empty:document.getElementById("empty"),search:document.getElementById("search"),filterColumn:document.getElementById("filterColumn"),filterValue:document.getElementById("filterValue"),matchupsButton:document.getElementById("matchupsButton"),matchupsModal:document.getElementById("matchupsModal"),matchupsClose:document.getElementById("matchupsClose"),matchupsRows:document.getElementById("matchupsRows"),refreshAllStats:document.getElementById("refreshAllStats"),metricPlayers:document.getElementById("metricPlayers"),metricMinutes:document.getElementById("metricMinutes"),metricAverageMinutes:document.getElementById("metricAverageMinutes"),metricPoints:document.getElementById("metricPoints"),metricAveragePerGame:document.getElementById("metricAveragePerGame"),metricFreshmanAveragePerGame:document.getElementById("metricFreshmanAveragePerGame"),detail:document.querySelector(".detail"),detailPhoto:document.getElementById("detailPhoto"),detailName:document.getElementById("detailName"),detailMeta:document.getElementById("detailMeta"),detailMinutes:document.getElementById("detailMinutes"),detailPoints:document.getElementById("detailPoints"),detailSog:document.getElementById("detailSog"),detailStarts:document.getElementById("detailStarts"),detailYellowCards:document.getElementById("detailYellowCards"),detailRedCards:document.getElementById("detailRedCards"),detailUpdate:document.getElementById("detailUpdate"),detailNews:document.getElementById("detailNews"),detailNote:document.getElementById("detailNote"),detailSources:document.getElementById("detailSources")};
+const detailComparison=document.createElement("section");
+detailComparison.className="detail-comparison";
+detailComparison.setAttribute("aria-label","Minutes per game comparison");
+detailComparison.innerHTML='<div class="comparison-value"><span>Selected min / game</span><strong id="detailMinutesPerGame">-</strong></div><div class="comparison-value"><span>Tracked average</span><strong id="detailTrackedAverage">-</strong></div><p id="detailAverageDelta" class="comparison-delta">Select a player to compare.</p>';
+document.querySelector(".detail-grid").insertAdjacentElement("afterend",detailComparison);
+const comparisonEls={player:document.getElementById("detailMinutesPerGame"),tracked:document.getElementById("detailTrackedAverage"),delta:document.getElementById("detailAverageDelta")};
+function value(item){return item===null||item===undefined?"Pending":item}
+function initials(name){return name.split(" ").map(part=>part[0]).join("")}
+function avatarFor(player){const photo=profileImages[player.name];return photo?`<div class="avatar has-photo"><img src="${photo}" alt="${player.name} official roster photo" loading="lazy" onerror="this.parentElement.classList.remove('has-photo');this.parentElement.textContent='${initials(player.name)}'"></div>`:`<div class="avatar">${initials(player.name)}</div>`}
+function filterOptionValue(item){return item===null||item===undefined?"Pending":String(item)}
+function matchesColumnFilter(player){if(state.filterKey==="all"||state.filterValue==="all")return true;return filterOptionValue(player[state.filterKey])===state.filterValue}
+function cardValue(item,type){const value=item===null||item===undefined?0:item;return `<span class="card-stat ${type}-card" aria-label="${type} cards: ${value}">${value}</span>`}
+function numeric(item){return item===null||item===undefined?0:item}
+function filteredPlayers(){const query=state.query.trim().toLowerCase();return players.filter(player=>{const searchText=[player.name,player.college,player.nextGameLabel,player.nextGameOpponent,player.watchLabel,player.conference,player.position,player.status,player.classYear,player.hometown].join(" ").toLowerCase();return(!query||searchText.includes(query))&&matchesColumnFilter(player)})}
+function renderMetrics(){const postedPlayers=players.filter(player=>numeric(player.gp)>0);const totalMinutes=players.reduce((sum,player)=>sum+numeric(player.min),0);const totalAppearances=players.reduce((sum,player)=>sum+numeric(player.gp),0);const freshmen=players.filter(player=>player.classYear==="Freshman"&&numeric(player.gp)>0);const freshmanMinutes=freshmen.reduce((sum,player)=>sum+numeric(player.min),0);const freshmanAppearances=freshmen.reduce((sum,player)=>sum+numeric(player.gp),0);el.metricPlayers.textContent=players.length;el.metricMinutes.textContent=totalMinutes;el.metricAverageMinutes.textContent=postedPlayers.length?Math.round(totalMinutes/postedPlayers.length):0;el.metricPoints.textContent=players.reduce((sum,player)=>sum+numeric(player.points),0);el.metricAveragePerGame.textContent=totalAppearances?(totalMinutes/totalAppearances).toFixed(1):"0.0";el.metricFreshmanAveragePerGame.textContent=freshmanAppearances?(freshmanMinutes/freshmanAppearances).toFixed(1):"0.0"}
+function renderFilters(){filterColumns.forEach(column=>{const option=document.createElement("option");option.value=column.key;option.textContent=`Filter by: ${column.label}`;el.filterColumn.appendChild(option)});renderFilterValues()}
+function renderFilterValues(){const current=state.filterValue;el.filterValue.innerHTML="";const allOption=document.createElement("option");allOption.value="all";allOption.textContent=state.filterKey==="all"?"All active":"Any value";el.filterValue.appendChild(allOption);if(state.filterKey!=="all"){const values=[...new Set(players.map(player=>filterOptionValue(player[state.filterKey])))].sort((a,b)=>{const na=Number(a);const nb=Number(b);if(!Number.isNaN(na)&&!Number.isNaN(nb))return na-nb;return a.localeCompare(b)});values.forEach(item=>{const option=document.createElement("option");option.value=item;option.textContent=item;el.filterValue.appendChild(option)});if(values.includes(current)){el.filterValue.value=current}else{state.filterValue="all";el.filterValue.value="all"}}}
+function sortedPlayers(rows){if(!state.sortKey)return rows;const dir=state.sortDir==="asc"?1:-1;return [...rows].sort((a,b)=>{const av=a[state.sortKey];const bv=b[state.sortKey];const aPending=av===null||av===undefined;const bPending=bv===null||bv===undefined;if(aPending&&bPending)return a.name.localeCompare(b.name);if(aPending)return 1;if(bPending)return -1;if(typeof av==="number"&&typeof bv==="number")return (av-bv)*dir;return String(av).localeCompare(String(bv))*dir})}
+function renderRows(){const rows=sortedPlayers(filteredPlayers());el.rows.innerHTML="";el.empty.hidden=rows.length>0;rows.forEach(player=>{const tr=document.createElement("tr");tr.className=player.id===state.selectedId?"selected":"";tr.addEventListener("click",()=>{state.selectedId=player.id;state.selectedCollege=player.college;renderRows();renderDetail()});const schedule=scheduleFor(player.college);const gpValue=value(player.gp);const gpCell=schedule?`<a class="stat-link" href="${schedule}" target="_blank" rel="noreferrer" title="Open ${player.college} schedule" aria-label="${player.name}: ${gpValue} games played; open ${player.college} schedule" onclick="event.stopPropagation()">${gpValue}</a>`:gpValue;const minutesPerGame=player.minutesPerGame===null?"Pending":player.minutesPerGame.toFixed(1);const watchCell=player.watchUrl?`<a href="${player.watchUrl}" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">${player.watchLabel}</a><span>Watch</span>`:`<span>Broadcast TBD</span>${schedule?`<a href="${schedule}" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">Official schedule</a>`:""}`;const statusLabel=player.statusType==="live"?"Active - stats up to date":"Stats not found";const statusDot=`<span class="status-dot ${player.statusType}" role="img" aria-label="${statusLabel}" title="${statusLabel}"></span>`;tr.innerHTML=`<td><div class="player">${statusDot}${avatarFor(player)}<div><strong>${player.name}</strong><span>#${player.jersey} - ${player.classYear} - ${player.hometown}</span></div></div></td><td>${teamStatsFor(player.college)?`<a class="college-link" href="${teamStatsFor(player.college).url}" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">${player.college}</a>`:player.college}</td><td class="next-game"><strong>${player.nextGameLabel}</strong><span>${player.nextGameOpponent}</span></td><td class="watch-cell">${watchCell}</td><td>${player.conference}</td><td>${player.position}</td><td class="number">${gpCell}</td><td class="number">${value(player.gs)}</td><td class="number">${value(player.min)}</td><td class="number">${minutesPerGame}</td><td class="number">${value(player.goals)}</td><td class="number">${value(player.assists)}</td><td class="number">${value(player.points)}</td><td class="number">${value(player.shots)}</td><td class="number">${value(player.sog)}</td><td class="number">${cardValue(player.yellowCards,"yellow")}</td><td class="number">${cardValue(player.redCards,"red")}</td>`;el.rows.appendChild(tr)})}
+function performanceUpdate(player){if(player.statusType!=="live")return `No official 2026 stat row is posted for ${player.name} yet. The dashboard is monitoring the linked roster, stats, schedule, and coverage sources.`;const production=[];if(numeric(player.goals))production.push(`${player.goals} goal${player.goals===1?"":"s"}`);if(numeric(player.assists))production.push(`${player.assists} assist${player.assists===1?"":"s"}`);if(numeric(player.shots))production.push(`${player.shots} shot${player.shots===1?"":"s"}`);if(numeric(player.sog))production.push(`${player.sog} on target`);if(numeric(player.yellowCards))production.push(`${player.yellowCards} yellow card${player.yellowCards===1?"":"s"}`);const output=production.length?` Production: ${production.join(", ")}.`:"";return `${player.name} has appeared in ${numeric(player.gp)} match${numeric(player.gp)===1?"":"es"}, with ${numeric(player.gs)} start${numeric(player.gs)===1?"":"s"} and ${numeric(player.min)} posted minutes.${output}`}
+const detailAwards=document.createElement("section");detailAwards.className="detail-awards";detailAwards.setAttribute("aria-label","2026 season awards");document.querySelector(".detail-heading").after(detailAwards);
+function renderAwards(player){const awards=playerAwards[player.name]||[];detailAwards.replaceChildren();detailAwards.hidden=!awards.length;if(!awards.length)return;const label=document.createElement("span");label.className="award-label";label.textContent="Awards";detailAwards.appendChild(label);awards.forEach(award=>{const link=document.createElement("a");link.className="award-badge";link.href=award.url;link.target="_blank";link.rel="noreferrer";link.title=award.name;link.setAttribute("aria-label",`${award.name} — open source`);link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h4v2c0 3-1.8 5-4.7 5.5A5.1 5.1 0 0 1 13 15v3h4v3H7v-3h4v-3a5.1 5.1 0 0 1-3.3-2.5C4.8 12 3 10 3 7V5h4V3zm0 4H5c0 1.6.7 2.6 2.2 3C7.1 9.4 7 8.7 7 8V7zm10 0v1c0 .7-.1 1.4-.2 2 1.5-.4 2.2-1.4 2.2-3h-2z"/></svg>';const group=document.createElement("span");group.textContent=award.group;link.appendChild(group);detailAwards.appendChild(link)})}
+function renderPlayerUpdate(player){renderAwards(player);const news=playerNews[player.name]||[];el.detailUpdate.textContent=`${performanceUpdate(player)}${news[0]?` ${news[0].summary}`:" No separate article explicitly naming the player was found in the currently verified coverage."}`;el.detailNews.innerHTML=news.length?news.map(item=>`<a href="${item.url}" target="_blank" rel="noreferrer">${item.title}</a>`).join(""):`<span class="player-news-empty">No verified player-specific article linked yet.</span>`}
+function applyCollegeTheme(player){const theme=collegeThemes[player.college]||{primary:"#BD2836",secondary:"#F3C9CE",soft:"#FFF7F8",onPrimary:"#FFFFFF"};el.detail.style.setProperty("--team-primary",theme.primary);el.detail.style.setProperty("--team-secondary",theme.secondary);el.detail.style.setProperty("--team-soft",theme.soft);el.detail.style.setProperty("--team-on-primary",theme.onPrimary||"#FFFFFF")}
+function renderMinutesComparison(player){const totalMinutes=players.reduce((sum,item)=>sum+numeric(item.min),0);const totalAppearances=players.reduce((sum,item)=>sum+numeric(item.gp),0);const trackedAverage=totalAppearances?totalMinutes/totalAppearances:0;const appearances=numeric(player.gp);const playerAverage=appearances?numeric(player.min)/appearances:0;const difference=playerAverage-trackedAverage;comparisonEls.player.textContent=playerAverage.toFixed(1);comparisonEls.tracked.textContent=trackedAverage.toFixed(1);comparisonEls.delta.textContent=appearances?`${Math.abs(difference).toFixed(1)} minutes ${difference>=0?"above":"below"} the tracked average per appearance.`:"No appearances yet; comparison will update when official minutes are posted."}
+function renderDetail(){const visiblePlayers=filteredPlayers();const player=visiblePlayers.find(item=>item.id===state.selectedId)||visiblePlayers[0]||players[0];state.selectedId=player.id;state.selectedCollege=player.college;applyCollegeTheme(player);const photo=profileImages[player.name];el.detailPhoto.innerHTML=photo?`<img src="${photo}" alt="${player.name} official roster photo" onerror="this.parentElement.textContent='${initials(player.name)}'">`:initials(player.name);el.detailName.textContent=player.name;el.detailMeta.textContent=`${player.college} - ${player.conference} - #${player.jersey} - ${player.position} - ${player.classYear}`;el.detailMinutes.textContent=value(player.min);el.detailPoints.textContent=value(player.points);el.detailSog.textContent=value(player.sog);el.detailStarts.textContent=value(player.gs);el.detailYellowCards.textContent=value(player.yellowCards);el.detailRedCards.textContent=value(player.redCards);renderMinutesComparison(player);renderPlayerUpdate(player);el.detailNote.textContent=player.note;el.detailSources.innerHTML="";player.sources.forEach(source=>{const a=document.createElement("a");a.href=source.url;a.target="_blank";a.rel="noreferrer";a.textContent=source.label;el.detailSources.appendChild(a)});const teamPage=teamStatsFor(player.college);if(teamPage&&!player.sources.some(source=>source.url===teamPage.url)){const a=document.createElement("a");a.href=teamPage.url;a.target="_blank";a.rel="noreferrer";a.textContent=`Team stats: ${teamPage.label}`;el.detailSources.appendChild(a)}}
+function playersAtCollege(college){return players.filter(player=>player.college===college).map(player=>player.name).join(", ")}
+const broadcastByHome={
+  "California Baptist University":{label:"ESPN+",url:"https://www.espn.com/watch/catalog/a539c1a7-8c16-49f2-a9e7-a6dce381c230/big-west-conference"},
+  "Cal State Bakersfield":{label:"ESPN+",url:"https://www.espn.com/watch/schedule"},
+  "Saint Mary's College of California":{label:"ESPN+",url:"https://www.espn.com/watch/catalog/c1cfeaa3-abb2-43bf-be63-66993e29e967/west-coast-conference"},
+  "Santa Clara University":{label:"ESPN+",url:"https://www.espn.com/watch/catalog/c1cfeaa3-abb2-43bf-be63-66993e29e967/west-coast-conference"},
+  "UC Irvine":{label:"ESPN+",url:"https://www.espn.com/watch/catalog/a539c1a7-8c16-49f2-a9e7-a6dce381c230/big-west-conference"},
+  "UC Riverside":{label:"ESPN+",url:"https://www.espn.com/watch/catalog/a539c1a7-8c16-49f2-a9e7-a6dce381c230/big-west-conference"},
+  "UC San Diego":{label:"ESPN+",url:"https://www.espn.com/watch/catalog/a539c1a7-8c16-49f2-a9e7-a6dce381c230/big-west-conference"},
+  "UC Santa Barbara":{label:"ESPN+",url:"https://www.espn.com/watch/catalog/a539c1a7-8c16-49f2-a9e7-a6dce381c230/big-west-conference"},
+  "University of Kentucky":{label:"ESPN / SEC Network+",url:"https://www.espn.com/watch/"},
+  "University of Oregon":{label:"B1G+",url:"https://www.bigtenplus.com/en-int/page/home"}
+};
+const broadcastOverrides={
+  "2026-08-20T17:00:00":{label:"ESPN+",url:"https://www.espn.com/watch/player/_/id/2217b29e-9768-4de6-8112-c0edc8faa631"},
+  "2026-08-20T19:30:00":{label:"ESPN+",url:"https://www.espn.com/watch/player/_/id/657af31a-7ff4-4e1d-9059-9e9fba063a30"},
+  "2026-08-27T17:00:00":{label:"ESPN+",url:"https://www.espn.com/watch/player/_/id/e8d7f73d-9882-415d-8bb6-c97886394002"},
+  "2026-08-27T19:00:00":{label:"ESPN+",url:"https://www.espn.com/watch/player/_/id/2414fabb-724b-4aa4-9796-28533c0393fb"},
+  "2026-08-30T13:00:00":{label:"ESPN+",url:"https://www.espn.com/watch/player/_/id/6e999656-609b-4b27-ad73-47105252b983"}
+};
+function broadcastFor(matchup){return broadcastOverrides[matchup.dateTime]||broadcastByHome[matchup.home]||null}
+function renderMatchups(){const upcomingMatchups=keyMatchups.filter(matchup=>matchup.dateTime.slice(0,10)>=todayLocalDate());el.matchupsButton.textContent=`Key matchups (${upcomingMatchups.length})`;el.matchupsRows.innerHTML=upcomingMatchups.map(matchup=>{const broadcast=broadcastFor(matchup);const stream=broadcast?`<a class="stream-link" href="${broadcast.url}" target="_blank" rel="noreferrer">Watch on ${broadcast.label}</a>`:`<span class="stream-tbd">Broadcast TBD</span>`;return `<article class="matchup-card"><div class="matchup-date">${matchup.date}<span>${matchup.time}</span></div><div><div class="matchup-title">${matchup.away} at ${matchup.home}</div><span class="matchup-meta">${matchup.source}</span><span class="matchup-players">${matchup.away}: ${playersAtCollege(matchup.away) || "Tracked players pending"}<br>${matchup.home}: ${playersAtCollege(matchup.home) || "Tracked players pending"}</span></div><div class="matchup-actions">${stream}<a href="${matchup.url}" target="_blank" rel="noreferrer">Official schedule</a></div></article>`}).join("")}
+function openMatchups(){renderMatchups();el.matchupsModal.hidden=false;el.matchupsClose.focus()}
+function closeMatchups(){el.matchupsModal.hidden=true;el.matchupsButton.focus()}
+function setupSortControls(){const keys=["name","college","nextGameDateTime","watchLabel","conference","position","gp","gs","min","minutesPerGame","goals","assists","points","shots","sog","yellowCards","redCards"];document.querySelectorAll("thead th").forEach((th,index)=>{const key=keys[index];th.classList.add("sortable");th.tabIndex=0;if(state.sortKey===key)th.setAttribute("aria-sort",state.sortDir==="asc"?"ascending":"descending");th.addEventListener("click",()=>{if(state.sortKey===key){state.sortDir=state.sortDir==="asc"?"desc":"asc"}else{state.sortKey=key;state.sortDir=["gp","gs","min","minutesPerGame","goals","assists","points","shots","sog","yellowCards","redCards"].includes(key)?"desc":"asc"}document.querySelectorAll("thead th").forEach(item=>item.removeAttribute("aria-sort"));th.setAttribute("aria-sort",state.sortDir==="asc"?"ascending":"descending");renderRows()});th.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();th.click()}})})}
+el.search.addEventListener("input",event=>{state.query=event.target.value;renderRows();renderDetail()});
+el.filterColumn.addEventListener("change",event=>{state.filterKey=event.target.value;state.filterValue="all";renderFilterValues();renderRows();renderDetail()});
+el.filterValue.addEventListener("change",event=>{state.filterValue=event.target.value;renderRows();renderDetail()});
+el.matchupsButton.addEventListener("click",openMatchups);
+el.matchupsClose.addEventListener("click",closeMatchups);
+el.matchupsModal.addEventListener("click",event=>{if(event.target===el.matchupsModal)closeMatchups()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!el.matchupsModal.hidden)closeMatchups()});
+el.refreshAllStats.addEventListener("click",()=>{el.refreshAllStats.textContent="Refreshing...";window.location.reload()});
+setupSortControls();
+const awardHeader=document.createElement("th");awardHeader.textContent="Awards";awardHeader.scope="col";document.querySelector("thead tr").appendChild(awardHeader);
+const renderRowsWithoutAwards=renderRows;
+renderRows=function(){renderRowsWithoutAwards();const visible=sortedPlayers(filteredPlayers());el.rows.querySelectorAll("tr").forEach((row,index)=>{const player=visible[index];const cell=document.createElement("td");if((playerAwards[player.name]||[]).length){const button=document.createElement("button");button.type="button";button.className="table-award";button.setAttribute("aria-label",`Show ${player.name}'s awards`);button.title=`Show ${player.name}'s awards`;button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h4v2c0 3-1.8 5-4.7 5.5A5.1 5.1 0 0 1 13 15v3h4v3H7v-3h4v-3a5.1 5.1 0 0 1-3.3-2.5C4.8 12 3 10 3 7V5h4V3zm0 4H5c0 1.6.7 2.6 2.2 3C7.1 9.4 7 8.7 7 8V7zm10 0v1c0 .7-.1 1.4-.2 2 1.5-.4 2.2-1.4 2.2-3h-2z"/></svg>';button.addEventListener("click",event=>{event.stopPropagation();state.selectedId=player.id;state.selectedCollege=player.college;renderRows();renderDetail();el.detail.scrollIntoView({behavior:"smooth",block:"nearest"})});cell.appendChild(button)}else{cell.textContent="-"}row.appendChild(cell)})};
+renderMetrics();renderFilters();renderRows();renderDetail();renderMatchups();
+</script>
+</body>
+</html>
